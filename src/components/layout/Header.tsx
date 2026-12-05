@@ -24,7 +24,7 @@ export default function Header({ isOrderHistory = false }: HeaderProps) {
               <SearchAutocomplete />
           </div>
           <nav className="nav">
-          <Link to="/shop" className={location.pathname === '/shop' ? 'active' : undefined}>Cửa hàng</Link>
+          <Link to="/about" className={location.pathname === '/shop' ? 'active' : undefined}>Cửa hàng</Link>
           <Link to="/search" className={location.pathname === '/search' ? 'active' : undefined}>Sản phẩm</Link>
           <Link to="/orders" className={isOrderHistory ? 'active' : undefined}>Đơn hàng</Link>
           <Link to="/checkout" className={location.pathname === '/checkout' ? 'active' : undefined}>Thanh toán</Link>
