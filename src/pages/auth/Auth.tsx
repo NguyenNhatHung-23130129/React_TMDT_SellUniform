@@ -110,20 +110,17 @@ export const Auth: React.FC = () => {
 
     return (
         <div className="login-page">
-            <header className="auth-top-bar">
-                <div className="auth-top-container">
-                    <button type="button" className="back-home-btn" onClick={() => navigate('/')}>
-                        <i className="fa-solid fa-arrow-left"></i> Quay lại trang chủ
-                    </button>
-                    <span className="auth-top-divider"></span>
-                    <span className="auth-brand-logo" onClick={() => navigate('/')}>
-                        VIETUNIFORM
-                    </span>
-                </div>
-            </header>
-
             <main className="main-content">
                 <div className={`login-card ${!isLogin ? 'register-card' : ''}`}>
+                    <div className="auth-card-header">
+                        <span className="auth-brand-logo">
+                            VIETUNIFORM
+                        </span>
+                        <button type="button" className="back-home-btn" onClick={() => navigate('/')}>
+                            <i className="fa-solid fa-arrow-left"></i> Quay lại trang chủ
+                        </button>
+                    </div>
+
                     {/* Tab Switch */}
                     <div className="tab-switch">
                         <button
@@ -208,7 +205,7 @@ export const Auth: React.FC = () => {
                             </div>
 
                             <button type="submit" className="submit-btn">
-                                Đăng nhập <i className="fa-solid fa-arrow-right"></i>
+                                Đăng nhập
                             </button>
                         </form>
                     ) : (
@@ -339,13 +336,13 @@ export const Auth: React.FC = () => {
                                         <a href="#privacy" className="link-text">
                       Chính sách bảo mật
                     </a>{' '}
-                                        của Sell Uniform.
+                                        của VIETUNIFORM.
                   </span>
                                 </label>
                             </div>
 
                             <button type="submit" className="submit-btn">
-                                Tạo tài khoản mới <i className="fa-solid fa-arrow-right"></i>
+                                Tạo tài khoản mới
                             </button>
                         </form>
                     )}

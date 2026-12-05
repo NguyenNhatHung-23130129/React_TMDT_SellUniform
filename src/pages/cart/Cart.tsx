@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { API_URL } from '../../config/api';
-import deliveryTruckIcon from '../../assets/icons/delivery-truck-icon.svg';
 import trashCanIcon from '../../assets/icons/trash-can-icon.svg';
 import './Cart.css';
 
@@ -215,7 +214,14 @@ export default function Cart() {
                                             </div>
                                             <div className="item-variants">
                                                 <span className="variant-tag">Phân loại: <strong>Size {item.size}</strong></span>
-                                                <span className="variant-tag">Màu: <strong>{item.color}</strong></span>
+                                                <span className="variant-tag variant-color">
+                                                    Màu:
+                                                    <span
+                                                        className="cart-color-circle"
+                                                        style={{ backgroundColor: item.color }}
+                                                        title={item.color}
+                                                    ></span>
+                                                </span>
                                                 <span className="sku-tag">SKU: {item.sku}</span>
                                             </div>
                                             <div className="item-action-row">
@@ -295,7 +301,6 @@ export default function Cart() {
                             <div className="summary-row text-green">
                                 <span>Ước tính phí vận chuyển:</span>
                                 <span className="text-bold free-shipping-badge">
-                                    <img src={deliveryTruckIcon} alt="Delivery Truck" className="truck-icon-img" />
                                     {shippingFee === 0 ? 'Miễn phí' : formatPrice(shippingFee)}
                                 </span>
                             </div>
@@ -334,11 +339,6 @@ export default function Cart() {
                                             </button>
                                         )}
                                     </div>
-                                    <div className="voucher-item applied">
-                                        <span className="voucher-code">FREESHIP300K</span>
-                                        <span className="voucher-desc">Freeship tối đa 50k</span>
-                                        <span className="applied-text">Đã áp dụng</span>
-                                    </div>
                                 </div>
                             </div>
 
@@ -370,7 +370,7 @@ export default function Cart() {
                                     });
                                 }}
                             >
-                                Tiến Hành Đặt Hàng & Thanh Toán →
+                                Tiến Hành Đặt Hàng & Thanh Toán
                             </button>
                         </div>
                     </div>
