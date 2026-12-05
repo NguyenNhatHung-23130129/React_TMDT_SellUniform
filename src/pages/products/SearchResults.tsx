@@ -57,9 +57,7 @@ export const SearchResults = () => {
         setSort('default');
         setSearchParams({});
     };
-
-    const hasFilters = cat || tab || selectedSize || minPrice || maxPrice || sort !== 'default';
-
+    
     return (
         <div className="search-page">
 
@@ -94,9 +92,6 @@ export const SearchResults = () => {
                                 đến:
                                 <input type="number" min={0} value={maxPrice} onChange={(e) => setMaxPrice(e.target.value)} placeholder="∞" />
                             </label>
-                            {hasFilters && (
-                                <button type="button" className="clear-filters-btn" onClick={handleReset}>Xóa bộ lọc</button>
-                            )}
                         </div>
                         <div className="product-grid">
                             {paginatedList.map(p => <ProductCard key={p.id} product={p}/>)}

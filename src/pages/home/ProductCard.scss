@@ -21,33 +21,6 @@
   color: $c-text-dark;
 }
 
-.tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 5px;
-  background: $c-bg-hero;
-  border: 1px solid $c-border;
-  border-radius: $c-radius-pill;
-}
-
-.tab {
-  padding: 6px 20px;
-  border-radius: $c-radius-pill;
-  border: none;
-  font-family: 'Be Vietnam Pro', sans-serif;
-  font-weight: 700;
-  font-size: 14px;
-  text-align: center;
-  color: $c-text-muted;
-  cursor: pointer;
-  background: transparent;
-
-  &.selected {
-    background: $c-primary;
-    color: #fff;
-  }
-}
 
 .grid {
   display: grid;
