@@ -70,7 +70,7 @@
   gap: 7px;
   padding: 7px 13px;
   border: 1px solid #dce3ec;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #fff;
   color: #596775;
   font-size: var(--order-flow-text-size);
@@ -83,7 +83,7 @@
 .order-success-number button {
   padding: 2px 7px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #edf4ff;
   color: #075bc2;
   font-size: var(--order-flow-text-size);
@@ -118,7 +118,7 @@
   min-width: 0;
   padding: 20px;
   border: 1px solid #dfe5ed;
-  border-radius: 16px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
   box-shadow: 0 6px 20px rgb(34 56 82 / 3%);
 }
@@ -142,7 +142,7 @@
 .success-card-heading > span {
   flex: 0 0 auto;
   padding: 4px 8px;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #f0f3f7;
   color: #647181;
   font-size: var(--order-flow-text-size);
@@ -168,7 +168,7 @@
   height: 58px;
   place-items: center;
   overflow: hidden;
-  border-radius: 7px;
+  border-radius: var(--order-flow-radius-small);
   color: #24354d;
 }
 
@@ -234,7 +234,7 @@
   gap: 8px;
   margin-top: 12px;
   padding: 9px 10px;
-  border-radius: 9px;
+  border-radius: var(--order-flow-radius-control);
   background: #f3f6f9;
   color: #627080;
 }
@@ -275,7 +275,7 @@
   gap: 4px;
   margin-top: 9px;
   padding: 9px 10px;
-  border-radius: 8px;
+  border-radius: var(--order-flow-radius-card);
   background: #f3f5f8;
 }
 
@@ -323,7 +323,7 @@
   width: 22px;
   height: 22px;
   place-items: center;
-  border-radius: 6px;
+  border-radius: var(--order-flow-radius-small);
   background: #e8f1ff;
   color: #1261d8;
 }
@@ -402,7 +402,7 @@
 .order-success-actions button {
   min-height: 50px;
   padding: 0 22px;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   font: inherit;
   font-size: var(--order-flow-body-size);
   font-weight: 700;
@@ -442,7 +442,7 @@
   min-height: 126px;
   padding: 16px 14px;
   border: 1px solid #e0e6ee;
-  border-radius: 15px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
   text-align: center;
 }
@@ -515,7 +515,7 @@
 
   .success-card {
     padding: 16px;
-    border-radius: 13px;
+    border-radius: var(--order-flow-radius-card);
   }
 
   .success-card-heading h2 {

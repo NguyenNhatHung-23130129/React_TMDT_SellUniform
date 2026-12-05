@@ -522,7 +522,7 @@ type CheckoutLocationState = {
 const formatCurrency = (amount: number) => `${amount.toLocaleString('vi-VN')} đ`;
 
 type CheckoutProps = {
-  onOrderComplete: (order: OrderConfirmation) => void;
+  onOrderComplete: (order: OrderConfirmation, purchasedItems: CheckoutCartItem[]) => void;
   isSubmitting: boolean;
 };
 
@@ -888,7 +888,7 @@ function Checkout({ onOrderComplete, isSubmitting }: CheckoutProps) {
       shippingCost,
       vat,
       total,
-    });
+    }, selectedItems);
   };
 
   return (
@@ -1126,12 +1126,6 @@ function Checkout({ onOrderComplete, isSubmitting }: CheckoutProps) {
                 <span className="checkout-payment-icon checkout-qr-icon">
                   <QrIcon />
                 </span>
-                {paymentMethod === 'vietqr' && (
-                  <span className="checkout-payment-note">
-                    <span aria-hidden="true">ⓘ</span> Mã QR cá nhân hóa kèm mã đơn hàng sẽ hiển thị
-                    ngay sau khi bạn bấm “Xác Nhận Đặt Hàng”.
-                  </span>
-                )}
               </label>
 
               <label

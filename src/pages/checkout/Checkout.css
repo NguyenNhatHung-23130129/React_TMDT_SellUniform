@@ -43,7 +43,7 @@
   margin: 0;
   padding: 24px 26px 26px;
   border: 1px solid var(--checkout-border);
-  border-radius: 20px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
   color: var(--checkout-ink);
   font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
@@ -105,7 +105,7 @@
   min-height: 40px;
   padding: 0 15px;
   border: 1px solid #c9ddfa;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #e8efff;
   color: #0757c7;
   font: inherit;
@@ -142,7 +142,7 @@
   min-height: 40px;
   padding: 0 14px;
   border: 1px solid #d5dfe9;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #fff;
   color: #46596d;
   font: inherit;
@@ -182,7 +182,7 @@
   min-height: 44px;
   padding: 0 20px;
   border: 1px solid #d5dfe9;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #fff;
   color: #46596d;
   font: inherit;
@@ -205,7 +205,7 @@
   min-height: 44px;
   padding: 0 20px;
   border: 1px solid #0865dc;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #0865dc;
   color: #fff;
   font: inherit;
@@ -236,7 +236,7 @@
   margin-top: 18px;
   padding: 5px;
   border: 1px solid #e0e6ee;
-  border-radius: 14px;
+  border-radius: var(--order-flow-radius-card);
   background: #f4f6f9;
 }
 
@@ -244,7 +244,7 @@
   min-height: 38px;
   padding: 8px 14px;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--order-flow-radius-control);
   background: transparent;
   color: #667383;
   font-size: var(--order-flow-text-size);
@@ -321,7 +321,7 @@
 .checkout-delivery .delivery-field textarea {
   width: 100%;
   border: 1px solid #cfd6df;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   outline: none;
   background: #fff;
   color: #252d37;
@@ -349,7 +349,7 @@
 .checkout-delivery .delivery-field textarea {
   min-height: 78px;
   padding: 13px 16px;
-  border-radius: 18px;
+  border-radius: var(--order-flow-radius-card);
   line-height: 1.5;
   resize: vertical;
 }
@@ -432,7 +432,7 @@
   min-height: 83px;
   padding: 14px 18px;
   border: 1px solid #d2d6dc;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #fff;
   cursor: pointer;
   transition:
@@ -519,7 +519,7 @@
   align-items: center;
   min-height: 23px;
   padding: 2px 10px;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   font-size: var(--order-flow-text-size);
   font-weight: 700;
   line-height: 1.2;
@@ -585,32 +585,13 @@
   stroke-width: 2;
 }
 
-.checkout-payment .checkout-payment-note {
-  grid-column: 2 / 4;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 5px;
-  padding-top: 12px;
-  border-top: 1px solid #dfe5eb;
-  color: #58636f;
-  font-size: var(--order-flow-text-size);
-  line-height: 1.45;
-}
-
-.checkout-payment .checkout-payment-note span {
-  flex: 0 0 auto;
-  color: #0870e8;
-  font-size: var(--order-flow-body-size);
-}
-
 .checkout-order-summary {
   position: sticky;
   top: 22px;
   min-width: 0;
   padding: 20px 18px 19px;
   border: 1px solid #dce3ec;
-  border-radius: 17px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
   box-shadow: 0 8px 26px rgb(31 53 84 / 4%);
   color: #27313d;
@@ -636,7 +617,7 @@
 .order-summary-heading > span {
   flex: 0 0 auto;
   padding: 4px 8px;
-  border-radius: 14px;
+  border-radius: var(--order-flow-radius-card);
   background: #f0f2f5;
   color: #5d6875;
   font-size: var(--order-flow-text-size);
@@ -743,7 +724,7 @@
   height: 33px;
   padding: 0 27px 0 10px;
   border: 1px solid #d9dee5;
-  border-radius: 17px;
+  border-radius: var(--order-flow-radius-card);
   outline: none;
   background: #f5f6f8;
   color: #424b55;
@@ -777,7 +758,7 @@
   height: 42px;
   padding: 0 11px;
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--order-flow-radius-card);
   background: #4c5158;
   color: #fff;
   font: inherit;
@@ -842,7 +823,7 @@
 
 .summary-discount dt span {
   padding: 1px 4px;
-  border-radius: 5px;
+  border-radius: var(--order-flow-radius-small);
   background: #e8efff;
   color: #1261d8;
   font-size: var(--order-flow-caption-size);
@@ -888,7 +869,7 @@
   justify-content: center;
   gap: 8px;
   border: 0;
-  border-radius: 22px;
+  border-radius: var(--order-flow-radius-card);
   background: #0865dc;
   color: #fff;
   font: inherit;
@@ -958,7 +939,7 @@
   max-height: min(88vh, 760px);
   overflow: auto;
   border: 1px solid #dce3ec;
-  border-radius: 20px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
   box-shadow: 0 24px 70px rgb(14 30 52 / 24%);
   color: #27313d;
@@ -1028,7 +1009,7 @@
   gap: 7px;
   padding: 0 17px;
   border: 1px solid #075bc2;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #075bc2;
   color: #fff;
   font: inherit;
@@ -1087,7 +1068,7 @@
 .address-entry-actions button {
   min-height: 44px;
   padding: 0 18px;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   font: inherit;
   font-size: var(--order-flow-text-size);
   font-weight: 700;
@@ -1118,7 +1099,7 @@
   min-width: 0;
   padding: 18px;
   border: 1px solid #dce4ee;
-  border-radius: 15px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
 }
 
@@ -1127,7 +1108,7 @@
   margin: 0;
   padding: 30px 18px;
   border: 1px dashed #d4dde7;
-  border-radius: 14px;
+  border-radius: var(--order-flow-radius-card);
   color: #6e7b89;
   font-size: var(--order-flow-text-size);
   text-align: center;
@@ -1158,7 +1139,7 @@
   min-height: 24px;
   align-items: center;
   padding: 2px 9px;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #eaf2ff;
   color: #075bc2;
   font-size: var(--order-flow-caption-size);
@@ -1182,7 +1163,7 @@
   flex: 0 0 auto;
   padding: 0 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #0865dc;
   color: #fff;
   font: inherit;
@@ -1241,12 +1222,12 @@
 
   .checkout-section {
     padding: 22px 18px 20px;
-    border-radius: 16px;
+    border-radius: var(--order-flow-radius-card);
   }
 
   .checkout-order-summary {
     padding: 17px 15px;
-    border-radius: 14px;
+    border-radius: var(--order-flow-radius-card);
   }
 
   .checkout-delivery .delivery-card-heading {
@@ -1361,7 +1342,7 @@
     column-gap: 9px;
     min-height: 78px;
     padding: 12px 13px;
-    border-radius: 24px;
+    border-radius: var(--order-flow-radius-card);
   }
 
   .checkout-choice-card.is-selected {
@@ -1393,10 +1374,6 @@
     font-size: var(--order-flow-meta-size);
   }
 
-  .checkout-payment .checkout-payment-note {
-    font-size: var(--order-flow-caption-size);
-  }
-
   .delivery-form-actions {
     flex-wrap: wrap;
   }
@@ -1423,7 +1400,7 @@
 
   .address-dialog {
     max-height: 92vh;
-    border-radius: 16px;
+    border-radius: var(--order-flow-radius-card);
   }
 
   .address-dialog-header {
@@ -1519,9 +1496,5 @@
     grid-column: 2;
     justify-self: start;
     padding-top: 2px;
-  }
-
-  .checkout-payment .checkout-payment-note {
-    grid-column: 1 / -1;
   }
 }

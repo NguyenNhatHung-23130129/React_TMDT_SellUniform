@@ -10,6 +10,9 @@
   --order-flow-text-size: 14px;
   --order-flow-caption-size: 13px;
   --order-flow-meta-size: 12px;
+  --order-flow-radius-card: 8px;
+  --order-flow-radius-control: 6px;
+  --order-flow-radius-small: 4px;
   font-family: 'Be Vietnam Pro', 'Segoe UI', Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
