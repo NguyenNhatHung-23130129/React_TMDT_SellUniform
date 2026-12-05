@@ -12,7 +12,7 @@ export default function HeroSection() {
         <button className="btn-primary">Mua Ngay</button>
       </div>
       <div className="hero-image">
-        <img src="/src/assets/hero.png" alt="Đồng phục may sẵn" />
+        <img src="/src/assets/images/banner.png" alt="Đồng phục may sẵn" />
       </div>
     </section>
   );

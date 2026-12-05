@@ -11,6 +11,7 @@ import OrderSuccess from '../pages/checkout/OrderSuccess';
 import OrderHistory from '../pages/orders/OrderHistory';
 import OrderDetail from '../pages/orders/OrderDetail';
 import Auth from '../pages/auth/Auth';
+import About from '../pages/about/About';
 import {
     applyOrderStatusOverride,
     readLocalOrders,
@@ -171,7 +172,7 @@ export const router = createBrowserRouter([
         element: <Layout />,
         children: [
             { index: true, element: <HomePage /> },
-            // { path: 'shop', element:  },
+             { path: 'about', element: <About/> },
             { path: 'search', element: <SearchResults /> },
             { path: 'product/:id', element: <ProductDetails /> },
             { path: 'favorites', element: <FavoriteProducts /> },
