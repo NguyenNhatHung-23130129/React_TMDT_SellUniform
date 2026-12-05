@@ -1,13 +1,19 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import './Login.css';
 import './Register.css';
 
 const API_URL = 'http://localhost:3001';
 
+interface ToastState {
+    message: string;
+    type: 'success' | 'error';
+}
+
 export const Auth: React.FC = () => {
     const navigate = useNavigate();
     const [isLogin, setIsLogin] = useState(true);
+    const [toast, setToast] = useState<ToastState | null>(null);
 
     // State form Đăng nhập
     const [loginEmail, setLoginEmail] = useState('');
@@ -25,6 +31,16 @@ export const Auth: React.FC = () => {
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [agreeTerms, setAgreeTerms] = useState(true);
 
+    useEffect(() => {
+        if (!toast) return;
+        const timer = setTimeout(() => setToast(null), 2500);
+        return () => clearTimeout(timer);
+    }, [toast]);
+
+    const showPopup = (message: string, type: 'success' | 'error' = 'error') => {
+        setToast({ message, type });
+    };
+
     const handleLoginSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (!loginEmail || !loginPassword) return;
@@ -39,7 +55,7 @@ export const Auth: React.FC = () => {
             );
 
             if (!matchedUser) {
-                alert('Email hoặc mật khẩu không chính xác!');
+                showPopup('Email hoặc mật khẩu không chính xác!', 'error');
                 return;
             }
 
@@ -54,18 +70,18 @@ export const Auth: React.FC = () => {
             localStorage.setItem('user', JSON.stringify(sessionUser));
             navigate('/');
         } catch {
-            alert('Không thể kết nối đến máy chủ!');
+            showPopup('Không thể kết nối đến máy chủ!', 'error');
         }
     };
 
     const handleRegisterSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
         if (regPassword.length < 8) {
-            alert('Mật khẩu phải có tối thiểu 8 ký tự!');
+            showPopup('Mật khẩu phải có tối thiểu 8 ký tự!', 'error');
             return;
         }
         if (regPassword !== confirmPassword) {
-            alert('Mật khẩu xác nhận không khớp!');
+            showPopup('Mật khẩu xác nhận không khớp!', 'error');
             return;
         }
 
@@ -74,7 +90,7 @@ export const Auth: React.FC = () => {
             const existingUsers = await checkRes.json();
 
             if (existingUsers.length > 0) {
-                alert('Email này đã được đăng ký!');
+                showPopup('Email này đã được đăng ký!', 'error');
                 return;
             }
 
@@ -91,11 +107,11 @@ export const Auth: React.FC = () => {
             });
 
             if (!res.ok) {
-                alert('Đăng ký thất bại, vui lòng thử lại!');
+                showPopup('Đăng ký thất bại, vui lòng thử lại!', 'error');
                 return;
             }
 
-            alert('Đăng ký tài khoản thành công!');
+            showPopup('Đăng ký tài khoản thành công!', 'success');
             setFullName('');
             setPhone('');
             setRegPassword('');
@@ -104,12 +120,26 @@ export const Auth: React.FC = () => {
             setLoginEmail(regEmail);
             setLoginPassword('');
         } catch {
-            alert('Không thể kết nối đến máy chủ!');
+            showPopup('Không thể kết nối đến máy chủ!', 'error');
         }
     };
 
     return (
         <div className="login-page">
+            {toast && (
+                <div className={`auth-toast-popup ${toast.type}`} role="alert">
+                    <span className="auth-toast-icon">
+                        {toast.type === 'success' ? '✓' : '!'}
+                    </span>
+                    <span className="auth-toast-message">{toast.message}</span>
+                    <button
+                        type="button"
+                        className="auth-toast-close"
+                        onClick={() => setToast(null)}
+                        aria-label="Đóng thông báo">×</button>
+                </div>
+            )}
+
             <main className="main-content">
                 <div className={`login-card ${!isLogin ? 'register-card' : ''}`}>
                     <div className="auth-card-header">

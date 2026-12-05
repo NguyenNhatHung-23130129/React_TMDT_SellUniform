@@ -1,8 +1,9 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router';
+import { useParams, useNavigate, Link } from 'react-router';
 import { useSelector, useDispatch } from 'react-redux';
 import type { RootState, Product, AppDispatch } from '../../store/store';
 import { toggleFavorite } from '../../store/store';
+import { ProductCard } from '../../components/product/ProductCard';
 import { API_URL } from '../../config/api';
 import heroImg from '../../assets/hero.png';
 import shoppingCartIcon from '../../assets/icons/shopping-cart-icon.svg';
@@ -10,7 +11,6 @@ import searchIcon from '../../assets/icons/search-icon.svg';
 import starFillIcon from '../../assets/icons/star-fill-icon.svg';
 import tagIcon from '../../assets/icons/tag-icon.svg';
 import rulerIcon from '../../assets/icons/ruler-icon.svg';
-import lightningIcon from '../../assets/icons/lightning-icon.svg';
 import './ProductDetails.css';
 
 interface ProductDetailItem extends Product {
@@ -336,7 +336,6 @@ export default function ProductDetails() {
                                 THÊM VÀO GIỎ HÀNG
                             </button>
                             <button type="button" className="buy-now-btn" onClick={handleBuyNow}>
-                                <img src={lightningIcon} alt="Buy Now" className="buy-now-icon-img" />
                                 MUA NGAY - NHẬN TRONG 24H
                             </button>
                         </div>
@@ -520,44 +519,11 @@ export default function ProductDetails() {
                             <span className="sub-title">ĐỒNG PHỤC THƯỜNG MUA CÙNG</span>
                             <h2>Sản Phẩm Có Sẵn Mua Kèm Thường Gặp</h2>
                         </div>
-                        <a href="#" className="view-all-link">Xem toàn bộ kho hàng có sẵn →</a>
+                        <Link to="/search" className="view-all-link">Xem toàn bộ sản phẩm có sẵn →</Link>
                     </div>
                     <div className="cross-sell-grid">
                         {relatedProducts.map((item) => (
-                            <div
-                                key={item.id}
-                                className="cross-sell-card"
-                                style={{ cursor: 'pointer' }}
-                                onClick={() => {
-                                    navigate(`/product/${item.id}`);
-                                    window.scrollTo(0, 0);
-                                }}
-                            >
-                                <div className="cross-card-img-wrapper">
-                                    <img src={item.image || heroImg} alt={item.name} />
-                                </div>
-                                <div className="cross-card-info">
-                                    <p className="cross-category">ĐỒNG PHỤC DOANH NGHIỆP</p>
-                                    <h4 className="cross-title">{item.name}</h4>
-                                    <p className="cross-price">
-                                        {Number(item.price).toLocaleString('vi-VN')}đ
-                                        <span className="cross-old-price">
-                                            {Math.round(Number(item.price) * 1.2).toLocaleString('vi-VN')}đ
-                                        </span>
-                                    </p>
-                                    <button
-                                        type="button"
-                                        className="cross-action-btn"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            navigate(`/product/${item.id}`);
-                                            window.scrollTo(0, 0);
-                                        }}
-                                    >
-                                        + Xem Chi Tiết
-                                    </button>
-                                </div>
-                            </div>
+                            <ProductCard key={item.id} product={item} />
                         ))}
                     </div>
                 </div>
