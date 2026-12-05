@@ -43,13 +43,15 @@ export default function ProductDetails() {
     };
 
     const colors = product?.colors?.length ? product.colors : ['#1E3A8A', '#FFFFFF', '#111827', '#6B7280', '#059669'];
+    const sizes = product?.sizes?.length ? product.sizes : ['S', 'M', 'L', 'XL'];
 
     const [activeTab, setActiveTab] = useState<'specs' | 'size' | 'policy'>('specs');
-    const [selectedSize, setSelectedSize] = useState('M');
+    const [selectedSize, setSelectedSize] = useState('');
     const [selectedColor, setSelectedColor] = useState('');
     const [quantity, setQuantity] = useState(1);
     const [showToast, setShowToast] = useState(false);
 
+    const activeSize = sizes.includes(selectedSize) ? selectedSize : sizes[0];
     const activeColor = colors.includes(selectedColor) ? selectedColor : colors[0];
 
     useEffect(() => {
@@ -110,7 +112,7 @@ export default function ProductDetails() {
         const itemId = String(product?.id || '1');
         const existingIndex = currentCart.findIndex(
             (i: { id: string; size: string; color: string }) =>
-                i.id === itemId && i.size === selectedSize && i.color === activeColor
+                i.id === itemId && i.size === activeSize && i.color === activeColor
         );
 
         if (existingIndex >= 0) {
@@ -120,7 +122,7 @@ export default function ProductDetails() {
                 id: itemId,
                 name: productName,
                 image: productImage,
-                size: selectedSize,
+                size: activeSize,
                 color: activeColor,
                 sku: productSku,
                 price: basePrice,
@@ -296,11 +298,11 @@ export default function ProductDetails() {
                                 </span>
                             </div>
                             <div className="size-options">
-                                {['S', 'M', 'L', 'XL', '2XL', '3XL'].map((size) => (
+                                {sizes.map((size) => (
                                     <button
                                         key={size}
                                         type="button"
-                                        className={`size-btn ${selectedSize === size ? 'active' : ''}`}
+                                        className={`size-btn ${activeSize === size ? 'active' : ''}`}
                                         onClick={() => setSelectedSize(size)}
                                     >
                                         {size}
@@ -516,8 +518,8 @@ export default function ProductDetails() {
                 <div className="cross-sell-section">
                     <div className="cross-sell-header">
                         <div>
-                            <span className="sub-title">ĐỒNG PHỤC THƯỜNG MUA CÙNG</span>
-                            <h2>Sản Phẩm Có Sẵn Mua Kèm Thường Gặp</h2>
+                            <span className="sub-title">SẢN PHẨM TƯƠNG TỰ</span>
+                            <h2>Sản Phẩm Có Sẵn Cùng Loại</h2>
                         </div>
                         <Link to="/search" className="view-all-link">Xem toàn bộ sản phẩm có sẵn →</Link>
                     </div>
