@@ -1,11 +1,12 @@
 import { useEffect, useState, type CSSProperties } from 'react';
+import { Link } from 'react-router';
 import type { OrderHistoryRecord, OrderHistoryStatus } from './orderHistoryTypes';
-import { saveOrderStatusOverride } from './orderHistoryTypes';
 import './OrderDetail.css';
 
 type OrderDetailProps = {
   order: OrderHistoryRecord;
   onBack: () => void;
+  onCancelOrder: (reason: string) => Promise<OrderHistoryRecord>;
   onContinueShopping: () => void;
 };
 
@@ -332,23 +333,28 @@ function DetailIcon({ type }: { type: 'pin' | 'payment' | 'support' }) {
   );
 }
 
-function OrderThumbnail({ tone }: { tone: string }) {
+function OrderThumbnail({ tone, image }: { tone: string; image?: string }) {
   return (
     <span className={`order-detail-product-thumbnail ${tone}`} aria-hidden="true">
-      <svg viewBox="0 0 48 48">
-        <path d="m15 8 9 4 9-4 9 7-5 8-5-3v20H16V20l-5 3-5-8 9-7Z" />
-        <path className="order-detail-shirt-seam" d="m18 9 6 7 6-7M24 16v24" />
-      </svg>
+      {image ? (
+        <img src={image} alt="" />
+      ) : (
+        <svg viewBox="0 0 48 48">
+          <path d="m15 8 9 4 9-4 9 7-5 8-5-3v20H16V20l-5 3-5-8 9-7Z" />
+          <path className="order-detail-shirt-seam" d="m18 9 6 7 6-7M24 16v24" />
+        </svg>
+      )}
     </span>
   );
 }
 
-function OrderDetail({ order: initialOrder, onBack, onContinueShopping }: OrderDetailProps) {
+function OrderDetail({ order: initialOrder, onBack, onContinueShopping, onCancelOrder }: OrderDetailProps) {
   const [order, setOrder] = useState(initialOrder);
   const [isEmailPreviewOpen, setIsEmailPreviewOpen] = useState(false);
   const [isCancelDialogOpen, setIsCancelDialogOpen] = useState(false);
   const [selectedCancelReason, setSelectedCancelReason] = useState('');
   const [otherCancelReason, setOtherCancelReason] = useState('');
+  const [isCancelling, setIsCancelling] = useState(false);
 
   useEffect(() => {
     setOrder(initialOrder);
@@ -444,29 +450,22 @@ function OrderDetail({ order: initialOrder, onBack, onContinueShopping }: OrderD
     setOtherCancelReason('');
   };
 
-  const confirmCancelOrder = () => {
+  const confirmCancelOrder = async () => {
     const reason =
       selectedCancelReason === 'Lý do khác' ? otherCancelReason.trim() : selectedCancelReason;
     if (!canCancelOrder || !reason) return;
 
-    const cancelledOrder: OrderHistoryRecord = {
-      ...order,
-      status: 'cancelled',
-      cancellationReason: reason,
-    };
-    setOrder(cancelledOrder);
-    saveOrderStatusOverride(order.orderNumber, {
-      status: 'cancelled',
-      cancellationReason: reason,
-    });
-    localStorage.setItem('selectedOrder', JSON.stringify(cancelledOrder));
-
-    const lastOrder = JSON.parse(localStorage.getItem('lastOrder') || 'null');
-    if (lastOrder?.orderNumber === order.orderNumber) {
-      localStorage.setItem('lastOrder', JSON.stringify(cancelledOrder));
+    if (isCancelling) return;
+    setIsCancelling(true);
+    try {
+      const cancelledOrder = await onCancelOrder(reason);
+      setOrder(cancelledOrder);
+      closeCancelDialog();
+    } catch {
+      alert('Không thể hủy đơn hàng. Vui lòng kiểm tra json-server và thử lại.');
+    } finally {
+      setIsCancelling(false);
     }
-
-    closeCancelDialog();
   };
 
   return (
@@ -602,12 +601,16 @@ function OrderDetail({ order: initialOrder, onBack, onContinueShopping }: OrderD
               </div>
 
               <div className="order-detail-product-list">
-                {order.items.map((item) => (
-                  <article className="order-detail-product" key={item.name}>
-                    <OrderThumbnail tone={item.tone} />
+                {order.items.map((item, index) => (
+                  <article className="order-detail-product" key={`${item.id ?? item.name}-${index}`}>
+                    <OrderThumbnail tone={item.tone} image={item.image} />
                     <div className="order-detail-product-copy">
                       <span className="order-detail-product-category">Đồng phục cao cấp</span>
-                      <h4>{item.name}</h4>
+                      <h4>
+                        {item.id ? (
+                          <Link to={`/product/${encodeURIComponent(item.id)}`}>{item.name}</Link>
+                        ) : item.name}
+                      </h4>
                       <p>{item.options}</p>
                       <small>Số lượng: {item.quantity}</small>
                     </div>
@@ -897,7 +900,7 @@ function OrderDetail({ order: initialOrder, onBack, onContinueShopping }: OrderD
                 className="cancel-order-confirm-button"
                 onClick={confirmCancelOrder}
                 disabled={
-                  !selectedCancelReason ||
+                  isCancelling || !selectedCancelReason ||
                   (selectedCancelReason === 'Lý do khác' && !otherCancelReason.trim())
                 }
               >

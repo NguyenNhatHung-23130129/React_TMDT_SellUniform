@@ -1,5 +1,4 @@
-import { createBrowserRouter, Outlet, useNavigate, useLocation } from 'react-router';
-import { store } from '../store/store';
+import { createBrowserRouter, Navigate, Outlet, useNavigate, useLocation, useParams, Link } from 'react-router';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import Home from '../pages/home/Home';
@@ -15,11 +14,13 @@ import Auth from '../pages/auth/Auth';
 import About from '../pages/about/About';
 import {
     applyOrderStatusOverride,
-    demoOrderHistory,
+    readLocalOrders,
     toOrderHistoryRecord,
 } from '../pages/orders/orderHistoryTypes';
-import {useEffect} from "react";
-import {API_URL} from "../config/api.ts";
+import { useEffect, useRef, useState } from 'react';
+import { API_URL } from '../config/api';
+import { createOrderApi, type ServerOrder } from '../pages/orders/orderApi';
+import type { OrderConfirmation } from '../pages/checkout/orderTypes';
 
 
 export function Layout() {
@@ -41,19 +42,88 @@ function HomePage() {
     return <Home onSelectCategory={(catId) => navigate(`/search?cat=${catId}`)} />;
 }
 
+function getCurrentUserId(): string | null {
+    try {
+        const user = JSON.parse(localStorage.getItem('user') || 'null');
+        return user?.id != null && String(user.id) ? String(user.id) : null;
+    } catch {
+        return null;
+    }
+}
+
+const orderApi = createOrderApi(API_URL);
+const pendingLoads = new Map<string, Promise<ServerOrder[]>>();
+
+function loadOrders(userId: string): Promise<ServerOrder[]> {
+    const pending = pendingLoads.get(userId);
+    if (pending) return pending;
+    const loading = (async () => {
+        const orders = await orderApi.list(userId);
+        let oldOrders = [];
+        try {
+            oldOrders = readLocalOrders(userId);
+        } catch {
+            return orders;
+        }
+        for (const oldOrder of oldOrders) {
+            if (orders.some((order) => order.orderNumber === oldOrder.orderNumber)) continue;
+            const migrated = await orderApi.create(userId, applyOrderStatusOverride(oldOrder));
+            orders.push(migrated);
+        }
+        return orders.sort((a, b) => b.createdAt - a.createdAt);
+    })();
+    pendingLoads.set(userId, loading);
+    void loading.finally(() => pendingLoads.delete(userId)).catch(() => {});
+    return loading;
+}
+
+function useOrders(userId: string | null) {
+    const [orders, setOrders] = useState<ServerOrder[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
+    useEffect(() => {
+        if (!userId) return;
+        let active = true;
+        setLoading(true);
+        setError(false);
+        loadOrders(userId).then((result) => {
+            if (active) setOrders(result);
+        }).catch(() => {
+            if (active) setError(true);
+        }).finally(() => {
+            if (active) setLoading(false);
+        });
+        return () => { active = false; };
+    }, [userId]);
+    return { orders, loading, error };
+}
+
 function CheckoutPage() {
     const navigate = useNavigate();
+    const submitting = useRef(false);
+    const [isSubmitting, setIsSubmitting] = useState(false);
     return (
         <Checkout
+            isSubmitting={isSubmitting}
             onOrderComplete={async (order) => {
-                const record = toOrderHistoryRecord(order);
-                localStorage.setItem('lastOrder', JSON.stringify(record));
-                await fetch(`${API_URL}/orders`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(record)
-                }).catch(() => {});
-                navigate('/order-success');
+                const userId = getCurrentUserId();
+                if (!userId) {
+                    alert('Vui lòng đăng nhập trước khi đặt hàng.');
+                    navigate('/auth/login');
+                    return;
+                }
+                if (submitting.current) return;
+                submitting.current = true;
+                setIsSubmitting(true);
+                try {
+                    const saved = await orderApi.create(userId, toOrderHistoryRecord(order));
+                    navigate('/order-success', { state: { orderNumber: saved.orderNumber } });
+                } catch {
+                    alert('Không thể lưu đơn hàng. Vui lòng kiểm tra json-server và thử lại.');
+                } finally {
+                    submitting.current = false;
+                    setIsSubmitting(false);
+                }
             }}
         />
     );
@@ -61,34 +131,39 @@ function CheckoutPage() {
 
 function OrderSuccessPage() {
     const navigate = useNavigate();
-    const saved = JSON.parse(localStorage.getItem('lastOrder') || 'null') || demoOrderHistory[0];
-    return <OrderSuccess order={saved} onContinueShopping={() => navigate('/')} onTrackOrder={() => navigate('/orders')} />;
+    const location = useLocation();
+    const userId = getCurrentUserId();
+    const { orders, loading, error } = useOrders(userId);
+    if (!userId) return <Navigate to="/auth/login" replace />;
+    if (loading) return <p>Đang tải đơn hàng...</p>;
+    if (error) return <p>Không thể tải đơn hàng. Vui lòng kiểm tra json-server.</p>;
+    const orderNumber = (location.state as { orderNumber?: string } | null)?.orderNumber;
+    const saved = orderNumber ? orders.find((order) => order.orderNumber === orderNumber) : orders[0];
+    if (!saved) return <p>Không tìm thấy đơn hàng. <Link to="/orders">Xem lịch sử đơn hàng</Link></p>;
+    return <OrderSuccess order={saved as OrderConfirmation} onContinueShopping={() => navigate('/')} onTrackOrder={() => navigate(`/orders/${encodeURIComponent(saved.orderNumber)}`)} />;
 }
 
 function OrderHistoryPage() {
     const navigate = useNavigate();
-    const orders = (
-        store.getState().data.orders.length ? store.getState().data.orders : demoOrderHistory
-    )
-        .map(applyOrderStatusOverride);
-    return (
-        <OrderHistory
-            orders={orders}
-            onContinueShopping={() => navigate('/')}
-            onSelectOrder={(order) => {
-                localStorage.setItem('selectedOrder', JSON.stringify(order));
-                navigate(`/orders/${encodeURIComponent(order.orderNumber)}`);
-            }}
-        />
-    );
+    const userId = getCurrentUserId();
+    const { orders, loading, error } = useOrders(userId);
+    if (!userId) return <Navigate to="/auth/login" replace />;
+    if (loading) return <p>Đang tải lịch sử đơn hàng...</p>;
+    if (error) return <p>Không thể tải lịch sử đơn hàng. Vui lòng kiểm tra json-server.</p>;
+    return <OrderHistory orders={orders} onContinueShopping={() => navigate('/')} onSelectOrder={(order) => navigate(`/orders/${encodeURIComponent(order.orderNumber)}`)} />;
 }
 
 function OrderDetailPage() {
     const navigate = useNavigate();
-    const saved = applyOrderStatusOverride(
-        JSON.parse(localStorage.getItem('selectedOrder') || 'null') || demoOrderHistory[0]
-    );
-    return <OrderDetail order={saved} onBack={() => navigate('/orders')} onContinueShopping={() => navigate('/')} />;
+    const { id } = useParams();
+    const userId = getCurrentUserId();
+    const { orders, loading, error } = useOrders(userId);
+    if (!userId) return <Navigate to="/auth/login" replace />;
+    if (loading) return <p>Đang tải đơn hàng...</p>;
+    if (error) return <p>Không thể tải đơn hàng. Vui lòng kiểm tra json-server.</p>;
+    const saved = orders.find((order) => order.orderNumber === id);
+    if (!saved) return <p>Không tìm thấy đơn hàng. <Link to="/orders">Quay lại lịch sử đơn hàng</Link></p>;
+    return <OrderDetail key={saved.orderNumber} order={saved} onCancelOrder={(reason) => orderApi.cancel(saved, reason)} onBack={() => navigate('/orders')} onContinueShopping={() => navigate('/')} />;
 }
 
 export const router = createBrowserRouter([
