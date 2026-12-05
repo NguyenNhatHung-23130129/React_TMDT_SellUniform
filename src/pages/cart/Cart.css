@@ -167,6 +167,21 @@
     border: 1px solid #F1F5F9;
 }
 
+.variant-color {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.cart-color-circle {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1px solid #D1D5DB;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
 .item-action-row {
     display: flex;
     align-items: center;
@@ -297,12 +312,6 @@
     display: flex;
     align-items: center;
     gap: 4px;
-}
-
-.truck-icon-img {
-    width: 18px;
-    height: 18px;
-    display: inline-block;
 }
 
 .shipping-note {
