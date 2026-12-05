@@ -60,7 +60,7 @@
   justify-content: center;
   gap: 6px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #075bc2;
   color: #fff;
   font: inherit;
@@ -109,7 +109,7 @@
   gap: 12px;
   padding: 15px 16px;
   border: 1px solid #e1e7ef;
-  border-radius: 13px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
 }
 
@@ -182,7 +182,7 @@
   margin-bottom: 12px;
   padding: 17px 18px 13px;
   border: 1px solid #e1e7ef;
-  border-radius: 14px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
 }
 
@@ -210,7 +210,7 @@
   gap: 7px;
   padding: 0 12px;
   border: 1px solid #d9e0e8;
-  border-radius: 9px;
+  border-radius: var(--order-flow-radius-control);
   background: #fff;
 }
 
@@ -267,7 +267,7 @@
   min-height: 32px;
   padding: 0 12px;
   border: 1px solid #e0e6ed;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #f7f9fb;
   color: #687583;
   font: inherit;
@@ -324,7 +324,7 @@
 .history-order-card {
   overflow: hidden;
   border: 1px solid #e0e6ed;
-  border-radius: 15px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
 }
 
@@ -398,7 +398,7 @@
   height: 56px;
   place-items: center;
   overflow: hidden;
-  border-radius: 7px;
+  border-radius: var(--order-flow-radius-small);
   color: #2a3c54;
 }
 
@@ -511,7 +511,7 @@
   min-height: 34px;
   padding: 0 13px;
   border: 1px solid #dce4ed;
-  border-radius: 999px;
+  border-radius: var(--order-flow-radius-control);
   background: #fff;
   color: #506071;
   font: inherit;
@@ -533,7 +533,7 @@
   align-content: center;
   gap: 6px;
   border: 1px dashed #d8e0e9;
-  border-radius: 13px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
   text-align: center;
 }
@@ -566,7 +566,7 @@
   height: 36px;
   padding: 0 10px;
   border: 1px solid #dfe5ec;
-  border-radius: 8px;
+  border-radius: var(--order-flow-radius-card);
   background: #fff;
   color: #64717e;
   font: inherit;
@@ -591,7 +591,7 @@
   gap: 14px;
   padding: 16px 18px;
   border: 1px solid #dbe8f8;
-  border-radius: 14px;
+  border-radius: var(--order-flow-radius-card);
   background: #eff6ff;
 }
 
