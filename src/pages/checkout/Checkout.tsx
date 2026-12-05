@@ -522,7 +522,7 @@ type CheckoutLocationState = {
 const formatCurrency = (amount: number) => `${amount.toLocaleString('vi-VN')} đ`;
 
 type CheckoutProps = {
-  onOrderComplete: (order: OrderConfirmation) => void;
+  onOrderComplete: (order: OrderConfirmation, purchasedItems: CheckoutCartItem[]) => void;
   isSubmitting: boolean;
 };
 
@@ -888,7 +888,7 @@ function Checkout({ onOrderComplete, isSubmitting }: CheckoutProps) {
       shippingCost,
       vat,
       total,
-    });
+    }, selectedItems);
   };
 
   return (

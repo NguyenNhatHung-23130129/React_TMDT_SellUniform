@@ -54,6 +54,96 @@ function getCurrentUserId(): string | null {
 const orderApi = createOrderApi(API_URL);
 const pendingLoads = new Map<string, Promise<ServerOrder[]>>();
 
+type CartItemSnapshot = {
+    id: string | number;
+    size: string;
+    color: string;
+    quantity: number;
+    [key: string]: unknown;
+};
+
+type PurchasedCartItem = Pick<CartItemSnapshot, 'id' | 'size' | 'color' | 'quantity'>;
+
+async function removePurchasedCartItems(userId: string, purchasedItems: PurchasedCartItem[]) {
+    let serverCarts: Array<{ id?: string | number; items?: CartItemSnapshot[] }> | null = null;
+    try {
+        const response = await fetch(`${API_URL}/cart?userId=${encodeURIComponent(userId)}`);
+        if (response.ok) {
+            const result = await response.json();
+            if (Array.isArray(result)) serverCarts = result;
+        }
+    } catch {
+        serverCarts = null;
+    }
+
+    let cartItems: CartItemSnapshot[] = [];
+    const serverCart = serverCarts?.find((cart) => Array.isArray(cart.items));
+    if (serverCart && Array.isArray(serverCart.items)) {
+        cartItems = serverCart.items;
+    } else {
+        try {
+            const savedItems = JSON.parse(localStorage.getItem('cart_items') || '[]');
+            if (Array.isArray(savedItems)) cartItems = savedItems;
+        } catch {
+            cartItems = [];
+        }
+    }
+
+    const purchasedQuantities = new Map<string, number>();
+    purchasedItems.forEach((item) => {
+        const key = `${item.id}\u0000${item.size}\u0000${item.color}`;
+        purchasedQuantities.set(key, (purchasedQuantities.get(key) || 0) + item.quantity);
+    });
+
+    const remainingItems = cartItems.flatMap((item) => {
+        const key = `${item.id}\u0000${item.size}\u0000${item.color}`;
+        const purchasedQuantity = purchasedQuantities.get(key) || 0;
+        if (purchasedQuantity === 0) return [item];
+
+        const currentQuantity = Number(item.quantity) || 0;
+        const remainingQuantity = Math.max(0, currentQuantity - purchasedQuantity);
+        purchasedQuantities.set(key, Math.max(0, purchasedQuantity - currentQuantity));
+        return remainingQuantity > 0 ? [{ ...item, quantity: remainingQuantity }] : [];
+    });
+
+    try {
+        localStorage.setItem('cart_items', JSON.stringify(remainingItems));
+        window.dispatchEvent(new Event('cartUpdated'));
+    } catch {
+        return;
+    }
+
+    if (serverCarts === null) return;
+
+    try {
+        if (remainingItems.length === 0) {
+            await Promise.all(
+                serverCarts
+                    .filter((cart) => cart.id != null)
+                    .map((cart) => fetch(`${API_URL}/cart/${cart.id}`, { method: 'DELETE' })),
+            );
+            return;
+        }
+
+        if (serverCart?.id != null) {
+            await fetch(`${API_URL}/cart/${serverCart.id}`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items: remainingItems }),
+            });
+            return;
+        }
+
+        await fetch(`${API_URL}/cart`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId, items: remainingItems }),
+        });
+    } catch {
+        return;
+    }
+}
+
 function loadOrders(userId: string): Promise<ServerOrder[]> {
     const pending = pendingLoads.get(userId);
     if (pending) return pending;
@@ -105,7 +195,7 @@ function CheckoutPage() {
     return (
         <Checkout
             isSubmitting={isSubmitting}
-            onOrderComplete={async (order) => {
+            onOrderComplete={async (order, purchasedItems) => {
                 const userId = getCurrentUserId();
                 if (!userId) {
                     alert('Vui lòng đăng nhập trước khi đặt hàng.');
@@ -117,6 +207,7 @@ function CheckoutPage() {
                 setIsSubmitting(true);
                 try {
                     const saved = await orderApi.create(userId, toOrderHistoryRecord(order));
+                    await removePurchasedCartItems(userId, purchasedItems);
                     navigate('/order-success', { state: { orderNumber: saved.orderNumber } });
                 } catch {
                     alert('Không thể lưu đơn hàng. Vui lòng kiểm tra json-server và thử lại.');
