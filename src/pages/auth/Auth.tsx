@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import './Login.css';
 import './Register.css';
-
-const API_URL = 'http://localhost:3001';
+import { API_URL } from '../../config/api';
 
 interface ToastState {
     message: string;
