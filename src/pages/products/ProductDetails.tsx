@@ -21,6 +21,17 @@ interface ProductDetailItem extends Product {
     stock?: number;
 }
 
+interface ReviewItem {
+    id?: string | number;
+    productId: string;
+    userId: string;
+    author: string;
+    rating: number;
+    date: string;
+    variant: string;
+    comment: string;
+}
+
 export default function ProductDetails() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -51,6 +62,12 @@ export default function ProductDetails() {
     const [quantity, setQuantity] = useState(1);
     const [showToast, setShowToast] = useState(false);
 
+    const [reviews, setReviews] = useState<ReviewItem[]>([]);
+    const [reviewFilter, setReviewFilter] = useState<number>(0);
+    const [newRating, setNewRating] = useState<number>(5);
+    const [newComment, setNewComment] = useState<string>('');
+    const [canReview, setCanReview] = useState<boolean>(false);
+
     const activeSize = sizes.includes(selectedSize) ? selectedSize : sizes[0];
     const activeColor = colors.includes(selectedColor) ? selectedColor : colors[0];
 
@@ -63,6 +80,51 @@ export default function ProductDetails() {
         const timer = setTimeout(() => setShowToast(false), 1000);
         return () => clearTimeout(timer);
     }, [showToast]);
+
+    useEffect(() => {
+        const fetchReviews = async () => {
+            if (productId === undefined) {
+                setReviews([]);
+                return;
+            }
+            try {
+                const res = await fetch(`${API_URL}/reviews?productId=${encodeURIComponent(String(productId))}`);
+                const data = await res.json();
+                setReviews(Array.isArray(data) ? [...data].reverse() : []);
+            } catch {
+                setReviews([]);
+            }
+        };
+
+        fetchReviews();
+    }, [productId]);
+
+    useEffect(() => {
+        const checkPurchasedProduct = async () => {
+            const savedUser = localStorage.getItem('user');
+            const user = savedUser ? JSON.parse(savedUser) : null;
+            if (!user?.id || productId === undefined) {
+                setCanReview(false);
+                return;
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/orders?userId=${encodeURIComponent(user.id)}`);
+                const orders = await res.json();
+                const hasBought = Array.isArray(orders) && orders.some(
+                    (order: { status?: string; items?: Array<{ id?: string | number }> }) =>
+                        order.status !== 'cancelled' &&
+                        Array.isArray(order.items) &&
+                        order.items.some((item) => String(item.id) === String(productId))
+                );
+                setCanReview(hasBought);
+            } catch {
+                setCanReview(false);
+            }
+        };
+
+        checkPurchasedProduct();
+    }, [productId]);
 
     if (loading && products.length === 0) {
         return <main className="home"><p style={{ textAlign: 'center', padding: '40px' }}>Đang tải dữ liệu...</p></main>;
@@ -88,6 +150,59 @@ export default function ProductDetails() {
     };
 
     const relatedProducts = products.filter((item) => String(item.id) !== String(product?.id)).slice(0, 3);
+
+    const filteredReviews = reviewFilter === 0
+        ? reviews
+        : reviews.filter((item) => item.rating === reviewFilter);
+
+    const averageRating = reviews.length > 0
+        ? (reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length).toFixed(1)
+        : '0.0';
+
+    const handleSubmitReview = async (e: React.FormEvent) => {
+        e.preventDefault();
+        const savedUser = localStorage.getItem('user');
+        const user = savedUser ? JSON.parse(savedUser) : null;
+        if (!user?.id) {
+            alert('Vui lòng đăng nhập để gửi đánh giá sản phẩm!');
+            navigate('/auth/login');
+            return;
+        }
+        if (!canReview) {
+            alert('Bạn cần mua và thanh toán sản phẩm này để được đánh giá!');
+            return;
+        }
+        if (!newComment.trim()) {
+            alert('Vui lòng nhập nội dung đánh giá!');
+            return;
+        }
+
+        const today = new Date().toLocaleDateString('vi-VN');
+        const newReviewPayload: Omit<ReviewItem, 'id'> = {
+            productId: String(productId),
+            userId: String(user.id),
+            author: user.fullName || user.name || user.email || 'Khách hàng',
+            rating: newRating,
+            date: today,
+            variant: `Size ${activeSize}`,
+            comment: newComment.trim(),
+        };
+
+        try {
+            const res = await fetch(`${API_URL}/reviews`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newReviewPayload),
+            });
+            const savedReview = await res.json();
+            setReviews([savedReview, ...reviews]);
+            setNewComment('');
+            setNewRating(5);
+        } catch (error) {
+            console.error(error);
+            alert('Không thể lưu đánh giá lúc này, vui lòng thử lại!');
+        }
+    };
 
     const saveItemToCart = async () => {
         const savedUser = localStorage.getItem('user');
@@ -228,10 +343,10 @@ export default function ProductDetails() {
                         <h1 className="product-title-detail">{productName}</h1>
                         <div className="rating-row">
                             <div className="stars">
-                                <img src={starFillIcon} alt="Star" className="star-icon-img" /> {rating}
+                                <img src={starFillIcon} alt="Star" className="star-icon-img" /> {reviews.length > 0 ? averageRating : rating}
                             </div>
                             <span className="divider">•</span>
-                            <span className="review-count">148 Đánh giá được duyệt</span>
+                            <span className="review-count">{reviews.length} Đánh giá được duyệt</span>
                             <span className="divider">•</span>
                             <span className="sold-count">Đã bán {soldCount.toLocaleString('vi-VN')} cái</span>
                         </div>
@@ -513,6 +628,143 @@ export default function ProductDetails() {
                             </div>
                         </div>
                     )}
+                </div>
+
+                <div className="product-reviews-section">
+                    <div className="reviews-header">
+                        <h2 className="reviews-title">Đánh Giá Sản Phẩm ({reviews.length})</h2>
+                    </div>
+
+                    <div className="reviews-overview">
+                        <div className="reviews-score-box">
+                            <div className="score-number">
+                                <span>{averageRating}</span>
+                                <small>/ 5</small>
+                            </div>
+                            <div className="score-stars">
+                                {[1, 2, 3, 4, 5].map((star) => (
+                                    <i key={star} className="fa-solid fa-star"></i>
+                                ))}
+                            </div>
+                            <p className="score-count">Dựa trên {reviews.length} đánh giá</p>
+                        </div>
+
+                        <div className="reviews-bars">
+                            {[5, 4, 3, 2, 1].map((star) => {
+                                const count = reviews.filter((r) => r.rating === star).length;
+                                const percent = reviews.length > 0 ? Math.round((count / reviews.length) * 100) : 0;
+                                return (
+                                    <div key={star} className="rating-bar-row">
+                                        <span className="bar-label">{star} sao</span>
+                                        <div className="bar-track">
+                                            <div className="bar-fill" style={{ width: `${percent}%` }}></div>
+                                        </div>
+                                        <span className="bar-count">{count}</span>
+                                    </div>
+                                );
+                            })}
+                        </div>
+
+                        <div className="reviews-filter-box">
+                            <span className="filter-title">Lọc theo đánh giá:</span>
+                            <div className="filter-buttons">
+                                <button
+                                    type="button"
+                                    className={`review-filter-btn ${reviewFilter === 0 ? 'active' : ''}`}
+                                    onClick={() => setReviewFilter(0)}
+                                >
+                                    Tất cả ({reviews.length})
+                                </button>
+                                {[5, 4, 3, 2, 1].map((star) => (
+                                    <button
+                                        key={star}
+                                        type="button"
+                                        className={`review-filter-btn ${reviewFilter === star ? 'active' : ''}`}
+                                        onClick={() => setReviewFilter(star)}
+                                    >
+                                        {star} Sao ({reviews.filter((r) => r.rating === star).length})
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+
+                    {canReview ? (
+                        <form className="review-form" onSubmit={handleSubmitReview}>
+                            <h3 className="review-form-title">Viết đánh giá của bạn</h3>
+                            <div className="review-star-picker">
+                                <span>Chất lượng sản phẩm:</span>
+                                <div className="star-picker-list">
+                                    {[1, 2, 3, 4, 5].map((star) => (
+                                        <button
+                                            key={star}
+                                            type="button"
+                                            className={`star-pick-btn ${star <= newRating ? 'active' : ''}`}
+                                            onClick={() => setNewRating(star)}
+                                        >
+                                            <i className="fa-solid fa-star"></i>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                            <textarea
+                                className="review-textarea"
+                                rows={3}
+                                placeholder="Chia sẻ cảm nhận của bạn về chất liệu vải, đường may, form dáng..."
+                                value={newComment}
+                                onChange={(e) => setNewComment(e.target.value)}
+                            />
+                            <div className="review-form-footer">
+                                <span className="review-variant-note">Phân loại đang chọn: <strong>Size {activeSize}</strong></span>
+                                <button type="submit" className="submit-review-btn">Gửi Đánh Giá</button>
+                            </div>
+                        </form>
+                    ) : (
+                        <div className="review-locked-box">
+                            <div className="review-locked-info">
+                                <i className="fa-solid fa-bag-shopping"></i>
+                                <div>
+                                    <strong>Bạn cần mua và thanh toán sản phẩm này để được đánh giá</strong>
+                                    <p>Chỉ khách hàng đã đặt mua sản phẩm thành công mới có thể gửi nhận xét thực tế.</p>
+                                </div>
+                            </div>
+                            <button type="button" className="review-buy-btn" onClick={handleBuyNow}>
+                                Mua Ngay Để Đánh Giá
+                            </button>
+                        </div>
+                    )}
+
+                    <div className="review-list">
+                        {filteredReviews.length === 0 ? (
+                            <p className="empty-reviews">Chưa có đánh giá nào cho sản phẩm này.</p>
+                        ) : (
+                            filteredReviews.map((item, idx) => (
+                                <div key={item.id ?? idx} className="review-card">
+                                    <div className="review-card-top">
+                                        <div className="review-author-info">
+                                            <div className="review-avatar">{item.author.charAt(0).toUpperCase()}</div>
+                                            <div>
+                                                <div className="review-author-row">
+                                                    <strong className="review-author-name">{item.author}</strong>
+                                                    <span className="verified-buyer">✓ Đã mua hàng</span>
+                                                </div>
+                                                <div className="review-stars">
+                                                    {[1, 2, 3, 4, 5].map((star) => (
+                                                        <i
+                                                            key={star}
+                                                            className={`fa-solid fa-star ${star <= item.rating ? 'filled' : ''}`}
+                                                        ></i>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span className="review-meta">{item.date} • Phân loại: {item.variant}</span>
+                                    </div>
+                                    <p className="review-comment">{item.comment}</p>
+                                </div>
+                            ))
+                        )}
+                    </div>
                 </div>
 
                 <div className="cross-sell-section">
