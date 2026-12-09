@@ -691,6 +691,14 @@
   line-height: 1.45;
 }
 
+.summary-product-info h3 a,
+.summary-product-info h3 a:visited,
+.summary-product-info h3 a:hover,
+.summary-product-info h3 a:focus-visible {
+  color: #27313c;
+  text-decoration: none;
+}
+
 .summary-product-info p {
   margin: 3px 0 0;
   color: #737e89;
