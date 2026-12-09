@@ -37,34 +37,45 @@ type SavedDeliveryAddress =
       address: string;
     };
 
-const savedDeliveryAddresses: SavedDeliveryAddress[] = [
-  {
-    id: 'personal-home',
-    label: 'Nhà riêng',
-    customerType: 'personal',
-    recipientName: 'Nguyễn Văn Hoàng',
-    phone: '0988 234 567',
-    email: 'hoang.nguyen@vinacorp.vn',
-    address: 'Tầng 12, Bitexco Financial Tower, số 2 Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh',
-    provinceCode: '79',
-    wardName: 'Phường Sài Gòn',
-    streetAddress: 'Tầng 12, Bitexco Financial Tower, số 2 Hải Triều',
-    deliveryNote: 'Giao giờ hành chính, gọi trước khi giao, đồng phục kiểm tra mã size kỹ',
-  },
-  {
-    id: 'business-office',
-    label: 'Văn phòng công ty',
-    customerType: 'business',
-    companyName: 'CÔNG TY CỔ PHẦN CÔNG NGHỆ VÀ TRUYỀN THÔNG VINA TECH',
-    phone: '028 7300 8899',
-    taxCode: '0315998822',
-    email: 'ketoan@vinacorp.vn',
-    address:
-      'Tầng 12, Bitexco Financial Tower, số 2 Hải Triều, Phường Sài Gòn, TP. Hồ Chí Minh',
-  },
-];
+type CheckoutUser = {
+  id: string;
+  fullName: string;
+  phone: string;
+  email: string;
+};
 
-const savedDeliveryAddressesStorageKey = 'vietuniform-saved-delivery-addresses';
+const savedDeliveryAddressesStorageKeyPrefix = 'vietuniform-saved-delivery-addresses';
+
+function loadCheckoutUser(): CheckoutUser | null {
+  try {
+    const storedUser = window.localStorage.getItem('user');
+    if (!storedUser) {
+      return null;
+    }
+
+    const parsedUser: unknown = JSON.parse(storedUser);
+    if (!parsedUser || typeof parsedUser !== 'object') {
+      return null;
+    }
+
+    const record = parsedUser as Record<string, unknown>;
+    const id =
+      typeof record.id === 'string' || typeof record.id === 'number' ? String(record.id) : '';
+
+    return {
+      id,
+      fullName: typeof record.fullName === 'string' ? record.fullName : '',
+      phone: typeof record.phone === 'string' ? record.phone : '',
+      email: typeof record.email === 'string' ? record.email : '',
+    };
+  } catch {
+    return null;
+  }
+}
+
+function getSavedDeliveryAddressesStorageKey(userId: string) {
+  return `${savedDeliveryAddressesStorageKeyPrefix}:${encodeURIComponent(userId)}`;
+}
 
 function isSavedDeliveryAddress(value: unknown): value is SavedDeliveryAddress {
   if (!value || typeof value !== 'object') {
@@ -90,19 +101,23 @@ function isSavedDeliveryAddress(value: unknown): value is SavedDeliveryAddress {
   return false;
 }
 
-function loadSavedDeliveryAddresses(): SavedDeliveryAddress[] {
+function loadSavedDeliveryAddresses(storageKey: string | null): SavedDeliveryAddress[] {
+  if (!storageKey) {
+    return [];
+  }
+
   try {
-    const storedAddresses = window.localStorage.getItem(savedDeliveryAddressesStorageKey);
+    const storedAddresses = window.localStorage.getItem(storageKey);
     if (!storedAddresses) {
-      return savedDeliveryAddresses;
+      return [];
     }
 
     const parsedAddresses: unknown = JSON.parse(storedAddresses);
     return Array.isArray(parsedAddresses)
       ? parsedAddresses.filter(isSavedDeliveryAddress)
-      : savedDeliveryAddresses;
+      : [];
   } catch {
-    return savedDeliveryAddresses;
+    return [];
   }
 }
 
@@ -199,7 +214,7 @@ function PersonalDeliveryFields({
           id={fieldId('recipient-name')}
           name="recipientName"
           type="text"
-          defaultValue={initialValues?.recipientName ?? 'Nguyễn Văn Hoàng'}
+          defaultValue={initialValues?.recipientName ?? ''}
           autoComplete="name"
           required
         />
@@ -214,7 +229,7 @@ function PersonalDeliveryFields({
           name="recipientPhone"
           type="tel"
           inputMode="tel"
-          defaultValue={initialValues?.recipientPhone ?? '0988 234 567'}
+          defaultValue={initialValues?.recipientPhone ?? ''}
           autoComplete="tel"
           required
           onInput={(event) => validateVietnamesePhone(event.currentTarget)}
@@ -229,7 +244,7 @@ function PersonalDeliveryFields({
           id={fieldId('recipient-email')}
           name="recipientEmail"
           type="email"
-          defaultValue={initialValues?.recipientEmail ?? 'hoang.nguyen@vinacorp.vn'}
+          defaultValue={initialValues?.recipientEmail ?? ''}
           autoComplete="email"
           maxLength={254}
           required
@@ -300,9 +315,7 @@ function PersonalDeliveryFields({
           id={fieldId('recipient-address')}
           name="address"
           type="text"
-          defaultValue={
-            initialValues?.address ?? 'Tầng 12, Tòa nhà Bitexco Financial, số 2 Hải Triều'
-          }
+          defaultValue={initialValues?.address ?? ''}
           autoComplete="street-address"
           minLength={8}
           maxLength={255}
@@ -317,10 +330,7 @@ function PersonalDeliveryFields({
           id={fieldId('delivery-note')}
           name="deliveryNote"
           rows={3}
-          defaultValue={
-            initialValues?.deliveryNote ??
-            'Giao giờ hành chính, gọi trước khi giao, đồng phục kiểm tra mã size kỹ'
-          }
+          defaultValue={initialValues?.deliveryNote ?? ''}
         />
       </div>
     </div>
@@ -352,10 +362,7 @@ function BusinessDetailsFields({ idPrefix = '', initialValues }: BusinessDetails
             id={fieldId('company-name')}
             name="companyName"
             type="text"
-            defaultValue={
-              initialValues?.companyName ??
-              'CÔNG TY CỔ PHẦN CÔNG NGHỆ VÀ TRUYỀN THÔNG VINA TECH'
-            }
+            defaultValue={initialValues?.companyName ?? ''}
             autoComplete="organization"
             minLength={3}
             maxLength={160}
@@ -389,7 +396,7 @@ function BusinessDetailsFields({ idPrefix = '', initialValues }: BusinessDetails
             name="companyTaxCode"
             type="text"
             inputMode="numeric"
-            defaultValue={initialValues?.companyTaxCode ?? '0315998822'}
+            defaultValue={initialValues?.companyTaxCode ?? ''}
             pattern="[0-9]{10}([0-9]{3})?"
             title="Mã số thuế gồm 10 hoặc 13 chữ số."
             maxLength={13}
@@ -405,7 +412,7 @@ function BusinessDetailsFields({ idPrefix = '', initialValues }: BusinessDetails
             id={fieldId('invoice-email')}
             name="invoiceEmail"
             type="email"
-            defaultValue={initialValues?.invoiceEmail ?? 'ketoan@vinacorp.vn'}
+            defaultValue={initialValues?.invoiceEmail ?? ''}
             autoComplete="email"
             maxLength={254}
             required
@@ -421,10 +428,7 @@ function BusinessDetailsFields({ idPrefix = '', initialValues }: BusinessDetails
             id={fieldId('company-address')}
             name="companyAddress"
             type="text"
-            defaultValue={
-              initialValues?.companyAddress ??
-              'Tầng 12, Bitexco Financial Tower, Số 2 Hải Triều, P. Bến Nghé, Quận 1, TP. Hồ Chí Minh'
-            }
+            defaultValue={initialValues?.companyAddress ?? ''}
             autoComplete="street-address"
             minLength={10}
             maxLength={255}
@@ -529,6 +533,10 @@ type CheckoutProps = {
 function Checkout({ onOrderComplete, isSubmitting }: CheckoutProps) {
   const location = useLocation();
   const checkoutState = location.state as CheckoutLocationState | null;
+  const checkoutUser = loadCheckoutUser();
+  const savedDeliveryAddressesStorageKey = checkoutUser?.id
+    ? getSavedDeliveryAddressesStorageKey(checkoutUser.id)
+    : null;
   const [selectedItems] = useState<CheckoutCartItem[]>(() => {
     if (Array.isArray(checkoutState?.items)) return checkoutState.items;
     try {
@@ -558,13 +566,13 @@ function Checkout({ onOrderComplete, isSubmitting }: CheckoutProps) {
   const [deliveryRestoreSnapshot, setDeliveryRestoreSnapshot] =
     useState<DeliveryEditSnapshot | null>(null);
   const [savedAddresses, setSavedAddresses] = useState<SavedDeliveryAddress[]>(
-    loadSavedDeliveryAddresses,
+    () => loadSavedDeliveryAddresses(savedDeliveryAddressesStorageKey),
   );
   const [pendingAddress, setPendingAddress] = useState<SavedDeliveryAddress | null>(null);
   const [provinces, setProvinces] = useState<AdministrativeProvince[]>([]);
-  const [provinceCode, setProvinceCode] = useState('79');
+  const [provinceCode, setProvinceCode] = useState('');
   const [wardCode, setWardCode] = useState('');
-  const [newAddressProvinceCode, setNewAddressProvinceCode] = useState('79');
+  const [newAddressProvinceCode, setNewAddressProvinceCode] = useState('');
   const [newAddressWardCode, setNewAddressWardCode] = useState('');
   const [isLoadingLocations, setIsLoadingLocations] = useState(true);
   const [locationLoadError, setLocationLoadError] = useState(false);
@@ -638,12 +646,16 @@ function Checkout({ onOrderComplete, isSubmitting }: CheckoutProps) {
   }, [customerType, deliveryRestoreSnapshot]);
 
   useEffect(() => {
+    if (!savedDeliveryAddressesStorageKey) {
+      return;
+    }
+
     try {
       window.localStorage.setItem(savedDeliveryAddressesStorageKey, JSON.stringify(savedAddresses));
     } catch {
       return;
     }
-  }, [savedAddresses]);
+  }, [savedAddresses, savedDeliveryAddressesStorageKey]);
 
   useEffect(() => {
     if (!pendingAddress || pendingAddress.customerType !== customerType) {
@@ -972,6 +984,11 @@ function Checkout({ onOrderComplete, isSubmitting }: CheckoutProps) {
                 <BusinessDetailsFields />
               ) : (
                 <PersonalDeliveryFields
+                  initialValues={{
+                    recipientName: checkoutUser?.fullName ?? '',
+                    recipientPhone: checkoutUser?.phone ?? '',
+                    recipientEmail: checkoutUser?.email ?? '',
+                  }}
                   provinces={provinces}
                   wards={wards}
                   provinceCode={provinceCode}
@@ -1551,9 +1568,9 @@ function Checkout({ onOrderComplete, isSubmitting }: CheckoutProps) {
                     <PersonalDeliveryFields
                       idPrefix="new-address"
                       initialValues={{
-                        recipientName: '',
-                        recipientPhone: '',
-                        recipientEmail: '',
+                        recipientName: checkoutUser?.fullName ?? '',
+                        recipientPhone: checkoutUser?.phone ?? '',
+                        recipientEmail: checkoutUser?.email ?? '',
                         address: '',
                         deliveryNote: '',
                       }}
