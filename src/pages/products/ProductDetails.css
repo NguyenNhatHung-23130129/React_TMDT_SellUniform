@@ -828,12 +828,16 @@
 }
 
 .score-stars {
-    color: #F59E0B;
+    color: #D1D5DB;
     font-size: 15px;
     display: flex;
     justify-content: center;
     gap: 4px;
     margin-bottom: 6px;
+}
+
+.score-stars .filled {
+    color: #F59E0B;
 }
 
 .score-count {

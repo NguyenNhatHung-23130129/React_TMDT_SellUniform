@@ -126,6 +126,31 @@ export default function ProductDetails() {
         checkPurchasedProduct();
     }, [productId]);
 
+    useEffect(() => {
+        const fetchReviews = async () => {
+            if (productId === undefined) {
+                setReviews([]);
+                return;
+            }
+            try {
+                const res = await fetch(`${API_URL}/reviews`);
+                if (!res.ok) {
+                    setReviews([]);
+                    return;
+                }
+                const data = await res.json();
+                const matched = Array.isArray(data)
+                    ? data.filter((item: ReviewItem) => String(item.productId) === String(productId))
+                    : [];
+                setReviews(matched.reverse());
+            } catch {
+                setReviews([]);
+            }
+        };
+
+        fetchReviews();
+    }, [productId]);
+
     if (loading && products.length === 0) {
         return <main className="home"><p style={{ textAlign: 'center', padding: '40px' }}>Đang tải dữ liệu...</p></main>;
     }
@@ -135,7 +160,6 @@ export default function ProductDetails() {
     const productImage = product?.image || heroImg;
     const basePrice = Number(product?.price) || 185000;
     const oldPrice = Number(product?.originalPrice || product?.oldPrice) || Math.round(basePrice * 1.2);
-    const rating = product?.rating || 4.9;
     const soldCount = product?.sold || 1890;
     const stockCount = product?.stock || 189;
 
@@ -158,6 +182,8 @@ export default function ProductDetails() {
     const averageRating = reviews.length > 0
         ? (reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length).toFixed(1)
         : '0.0';
+
+    const roundedRating = Math.round(Number(averageRating));
 
     const handleSubmitReview = async (e: React.FormEvent) => {
         e.preventDefault();
@@ -194,8 +220,11 @@ export default function ProductDetails() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(newReviewPayload),
             });
+            if (!res.ok) {
+                throw new Error('Failed to save review');
+            }
             const savedReview = await res.json();
-            setReviews([savedReview, ...reviews]);
+            setReviews((prev) => [savedReview, ...prev]);
             setNewComment('');
             setNewRating(5);
         } catch (error) {
@@ -343,7 +372,7 @@ export default function ProductDetails() {
                         <h1 className="product-title-detail">{productName}</h1>
                         <div className="rating-row">
                             <div className="stars">
-                                <img src={starFillIcon} alt="Star" className="star-icon-img" /> {reviews.length > 0 ? averageRating : rating}
+                                <img src={starFillIcon} alt="Star" className="star-icon-img" /> {averageRating}
                             </div>
                             <span className="divider">•</span>
                             <span className="review-count">{reviews.length} Đánh giá được duyệt</span>
@@ -643,7 +672,10 @@ export default function ProductDetails() {
                             </div>
                             <div className="score-stars">
                                 {[1, 2, 3, 4, 5].map((star) => (
-                                    <i key={star} className="fa-solid fa-star"></i>
+                                    <i
+                                        key={star}
+                                        className={`fa-solid fa-star ${star <= roundedRating ? 'filled' : ''}`}
+                                    ></i>
                                 ))}
                             </div>
                             <p className="score-count">Dựa trên {reviews.length} đánh giá</p>
