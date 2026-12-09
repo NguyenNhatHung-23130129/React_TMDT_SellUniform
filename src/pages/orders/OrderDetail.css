@@ -1170,24 +1170,11 @@
 
   .invoice-seller-header {
     display: grid;
-    grid-template-columns: 25mm minmax(0, 1fr) 54mm;
+    grid-template-columns: minmax(0, 1fr) 54mm;
     align-items: center;
     gap: 5mm;
     padding-bottom: 4mm;
     border-bottom: 1px solid #b4b4b4;
-  }
-
-  .invoice-brand-mark {
-    display: grid;
-    width: 21mm;
-    height: 21mm;
-    place-items: center;
-    border-radius: 50% 50% 50% 5%;
-    background: #075bc2;
-    color: #fff;
-    font-size: 22pt;
-    font-weight: 800;
-    transform: rotate(-45deg);
   }
 
   .invoice-seller-copy h2,
