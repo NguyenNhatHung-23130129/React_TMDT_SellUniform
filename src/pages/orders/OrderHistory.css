@@ -442,6 +442,14 @@
   white-space: nowrap;
 }
 
+.history-item-copy h2 a,
+.history-item-copy h2 a:visited,
+.history-item-copy h2 a:hover,
+.history-item-copy h2 a:focus-visible {
+  color: #27313c;
+  text-decoration: none;
+}
+
 .history-item-copy p {
   overflow: hidden;
   margin: 0;

@@ -215,6 +215,14 @@
   line-height: 1.45;
 }
 
+.success-product-copy h3 a,
+.success-product-copy h3 a:visited,
+.success-product-copy h3 a:hover,
+.success-product-copy h3 a:focus-visible {
+  color: #27313c;
+  text-decoration: none;
+}
+
 .success-product-copy p {
   margin: 3px 0 0;
   color: #77828e;

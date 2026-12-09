@@ -115,9 +115,6 @@ function InvoicePrintout({ order }: { order: OrderHistoryRecord }) {
     <section className="order-invoice-print" aria-hidden="true">
       <div className="invoice-paper">
         <header className="invoice-seller-header">
-          <div className="invoice-brand-mark" aria-hidden="true">
-            V
-          </div>
           <div className="invoice-seller-copy">
             <h2>VIETUNIFORM</h2>
             <p>Đồng phục doanh nghiệp, y tế, nhà hàng và trường học</p>
