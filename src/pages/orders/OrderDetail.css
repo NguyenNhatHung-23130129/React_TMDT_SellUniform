@@ -841,6 +841,14 @@
   white-space: nowrap;
 }
 
+.order-detail-product-copy h4 a,
+.order-detail-product-copy h4 a:visited,
+.order-detail-product-copy h4 a:hover,
+.order-detail-product-copy h4 a:focus-visible {
+  color: #27313c;
+  text-decoration: none;
+}
+
 .order-detail-product-copy p,
 .order-detail-product-copy small {
   display: block;
