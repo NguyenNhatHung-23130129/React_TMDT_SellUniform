@@ -126,6 +126,31 @@ export default function ProductDetails() {
         checkPurchasedProduct();
     }, [productId]);
 
+    useEffect(() => {
+        const fetchReviews = async () => {
+            if (productId === undefined) {
+                setReviews([]);
+                return;
+            }
+            try {
+                const res = await fetch(`${API_URL}/reviews`);
+                if (!res.ok) {
+                    setReviews([]);
+                    return;
+                }
+                const data = await res.json();
+                const matched = Array.isArray(data)
+                    ? data.filter((item: ReviewItem) => String(item.productId) === String(productId))
+                    : [];
+                setReviews(matched.reverse());
+            } catch {
+                setReviews([]);
+            }
+        };
+
+        fetchReviews();
+    }, [productId]);
+
     if (loading && products.length === 0) {
         return <main className="home"><p style={{ textAlign: 'center', padding: '40px' }}>Đang tải dữ liệu...</p></main>;
     }
@@ -195,8 +220,11 @@ export default function ProductDetails() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(newReviewPayload),
             });
+            if (!res.ok) {
+                throw new Error('Failed to save review');
+            }
             const savedReview = await res.json();
-            setReviews([savedReview, ...reviews]);
+            setReviews((prev) => [savedReview, ...prev]);
             setNewComment('');
             setNewRating(5);
         } catch (error) {
