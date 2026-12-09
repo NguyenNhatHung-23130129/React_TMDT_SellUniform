@@ -11,6 +11,7 @@ import OrderSuccess from '../pages/checkout/OrderSuccess';
 import OrderHistory from '../pages/orders/OrderHistory';
 import OrderDetail from '../pages/orders/OrderDetail';
 import Auth from '../pages/auth/Auth';
+import Profile from '../pages/profile/Profile';
 import About from '../pages/about/About';
 import {
     applyOrderStatusOverride,
@@ -49,6 +50,12 @@ function getCurrentUserId(): string | null {
     } catch {
         return null;
     }
+}
+
+function ProfilePage() {
+    const userId = getCurrentUserId();
+    if (!userId) return <Navigate to="/auth/login" replace />;
+    return <Profile userId={userId} />;
 }
 
 const orderApi = createOrderApi(API_URL);
@@ -271,7 +278,8 @@ export const router = createBrowserRouter([
             { path: 'checkout', element: <CheckoutPage /> },
             { path: 'order-success', element: <OrderSuccessPage /> },
             { path: 'orders', element: <OrderHistoryPage /> },
-            { path: 'orders/:id', element: <OrderDetailPage /> }
+            { path: 'orders/:id', element: <OrderDetailPage /> },
+            { path: 'profile', element: <ProfilePage /> }
         ]
     },
     {

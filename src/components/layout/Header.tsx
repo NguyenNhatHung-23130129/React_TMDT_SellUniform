@@ -18,6 +18,28 @@ type SessionUser = {
     phone: string;
 };
 
+function loadSessionUser(): SessionUser | null {
+    try {
+        const saved = localStorage.getItem('user');
+        if (!saved) return null;
+
+        const parsed: unknown = JSON.parse(saved);
+        if (!parsed || typeof parsed !== 'object') return null;
+
+        const record = parsed as Record<string, unknown>;
+        if (record.id == null || !String(record.id).trim()) return null;
+
+        return {
+            id: String(record.id),
+            fullName: typeof record.fullName === 'string' ? record.fullName : '',
+            email: typeof record.email === 'string' ? record.email : '',
+            phone: typeof record.phone === 'string' ? record.phone : '',
+        };
+    } catch {
+        return null;
+    }
+}
+
 export default function Header({ isOrderHistory = false }: HeaderProps) {
     const navigate = useNavigate();
     const location = useLocation();
@@ -25,10 +47,7 @@ export default function Header({ isOrderHistory = false }: HeaderProps) {
     const [openMenu, setOpenMenu] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
 
-    const [user, setUser] = useState<SessionUser | null>(() => {
-        const saved = localStorage.getItem('user');
-        return saved ? JSON.parse(saved) : null;
-    });
+    const [user, setUser] = useState<SessionUser | null>(loadSessionUser);
 
     const getTotalQty = (list: { quantity?: number }[]) =>
         Array.isArray(list) ? list.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0) : 0;
@@ -67,6 +86,12 @@ export default function Header({ isOrderHistory = false }: HeaderProps) {
         window.addEventListener('cartUpdated', updateCountFromLocal);
         return () => window.removeEventListener('cartUpdated', updateCountFromLocal);
     }, [user]);
+
+    useEffect(() => {
+        const syncUser = () => setUser(loadSessionUser());
+        window.addEventListener('userUpdated', syncUser);
+        return () => window.removeEventListener('userUpdated', syncUser);
+    }, []);
 
     useEffect(() => {
         const handleClickOutside = (e: MouseEvent) => {
