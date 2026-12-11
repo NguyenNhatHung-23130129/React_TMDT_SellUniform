@@ -15,6 +15,18 @@ interface CartItem {
     oldPrice: number;
     quantity: number;
     selected: boolean;
+    isCustomOrder?: boolean;
+}
+
+const formatPrice = (val: number) => `${val.toLocaleString('vi-VN')}đ`;
+
+function getUserId(): string | undefined {
+    try {
+        const saved = localStorage.getItem('user');
+        return saved ? JSON.parse(saved)?.id : undefined;
+    } catch {
+        return undefined;
+    }
 }
 
 export default function Cart() {
@@ -24,32 +36,24 @@ export default function Cart() {
     const [voucherCode, setVoucherCode] = useState('');
     const [voucherDiscount, setVoucherDiscount] = useState(0);
 
-    const getCurrentUser = () => {
-        const saved = localStorage.getItem('user');
-        return saved ? JSON.parse(saved) : null;
-    };
-
     const syncCartToServer = async (nextItems: CartItem[]) => {
-        const user = getCurrentUser();
-        if (!user?.id) return;
+        const userId = getUserId();
+        if (!userId) return;
 
         try {
-            const res = await fetch(`${API_URL}/cart?userId=${encodeURIComponent(user.id)}`);
+            const res = await fetch(`${API_URL}/cart?userId=${encodeURIComponent(userId)}`);
             const existing = await res.json();
+            const carts = Array.isArray(existing) ? existing : [];
 
             if (nextItems.length === 0) {
-                if (Array.isArray(existing)) {
-                    for (const cart of existing) {
-                        await fetch(`${API_URL}/cart/${cart.id}`, {
-                            method: 'DELETE',
-                        });
-                    }
-                }
+                await Promise.all(
+                    carts.map((cart) => fetch(`${API_URL}/cart/${cart.id}`, { method: 'DELETE' }))
+                );
                 return;
             }
 
-            if (Array.isArray(existing) && existing.length > 0) {
-                await fetch(`${API_URL}/cart/${existing[0].id}`, {
+            if (carts.length > 0) {
+                await fetch(`${API_URL}/cart/${carts[0].id}`, {
                     method: 'PATCH',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ items: nextItems }),
@@ -58,10 +62,7 @@ export default function Cart() {
                 await fetch(`${API_URL}/cart`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        userId: user.id,
-                        items: nextItems,
-                    }),
+                    body: JSON.stringify({ userId, items: nextItems }),
                 });
             }
         } catch (error) {
@@ -71,8 +72,8 @@ export default function Cart() {
 
     useEffect(() => {
         const loadCart = async () => {
-            const user = getCurrentUser();
-            if (!user?.id) {
+            const userId = getUserId();
+            if (!userId) {
                 setItems([]);
                 localStorage.removeItem('cart_items');
                 window.dispatchEvent(new Event('cartUpdated'));
@@ -80,11 +81,12 @@ export default function Cart() {
             }
 
             try {
-                const res = await fetch(`${API_URL}/cart?userId=${encodeURIComponent(user.id)}`);
+                const res = await fetch(`${API_URL}/cart?userId=${encodeURIComponent(userId)}`);
                 const serverCarts = await res.json();
-                const serverItems = Array.isArray(serverCarts) && serverCarts.length > 0 && Array.isArray(serverCarts[0].items)
-                    ? serverCarts[0].items
-                    : [];
+                const serverItems: CartItem[] =
+                    Array.isArray(serverCarts) && serverCarts.length > 0 && Array.isArray(serverCarts[0].items)
+                        ? serverCarts[0].items
+                        : [];
                 setItems(serverItems);
                 localStorage.setItem('cart_items', JSON.stringify(serverItems));
                 window.dispatchEvent(new Event('cartUpdated'));
@@ -150,8 +152,6 @@ export default function Cart() {
     const wholesaleDiscount = Math.round(currentSubtotal * wholesaleRate);
     const shippingFee = currentSubtotal >= 300000 || currentSubtotal === 0 ? 0 : 30000;
     const finalTotal = Math.max(0, currentSubtotal - wholesaleDiscount - voucherDiscount + shippingFee);
-
-    const formatPrice = (val: number) => val.toLocaleString('vi-VN') + 'đ';
 
     return (
         <main className="cart-page">
@@ -223,6 +223,14 @@ export default function Cart() {
                                                     ></span>
                                                 </span>
                                                 <span className="sku-tag">SKU: {item.sku}</span>
+                                                {item.isCustomOrder && (
+                                                    <span
+                                                        className="custom-badge"
+                                                        style={{background: '#1a7e4d', color: '#fff', fontSize: '12px',
+                                                            padding: '2px 8px', borderRadius: '4px', marginLeft: '8px',
+                                                        }}>Đặt may
+                                                    </span>
+                                                )}
                                             </div>
                                             <div className="item-action-row">
                                                 <div className="price-block">
@@ -305,9 +313,7 @@ export default function Cart() {
                                 </span>
                             </div>
 
-                            <p className="shipping-note">
-                                * Đơn hàng từ 300.000đ được miễn phí vận chuyển hỏa tốc toàn quốc.
-                            </p>
+                            <p className="shipping-note">Đơn hàng từ 300.000đ được miễn phí vận chuyển hỏa tốc toàn quốc.</p>
 
                             <div className="voucher-section">
                                 <label className="voucher-label">Mã giảm giá / Voucher doanh nghiệp:</label>
@@ -334,8 +340,7 @@ export default function Cart() {
                                                 type="button"
                                                 className="use-voucher-btn"
                                                 onClick={() => handleApplyVoucher('NEW15')}
-                                            >
-                                                Dùng mã
+                                            >Dùng mã
                                             </button>
                                         )}
                                     </div>
@@ -369,8 +374,7 @@ export default function Cart() {
                                         },
                                     });
                                 }}
-                            >
-                                Tiến Hành Đặt Hàng & Thanh Toán
+                            >Tiến Hành Đặt Hàng & Thanh Toán
                             </button>
                         </div>
                     </div>
