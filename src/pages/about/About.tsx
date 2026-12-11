@@ -1,4 +1,6 @@
 import './About.scss';
+import warehouse from '../../assets/images/warehouse.png';
+import factory from '../../assets/images/factory.png';
 
 export default function About() {
     return (
@@ -14,7 +16,7 @@ export default function About() {
                         </div>
                     </div>
                     <div className="hero-img">
-                        <img src="/src/assets/images/warehouse.png" alt="Kho hàng VIETUNIFORM" />
+                        <img src={warehouse} alt="Kho hàng VIETUNIFORM" />
                     </div>
                 </div>
             </section>
@@ -63,7 +65,7 @@ export default function About() {
                     <span className="eyebrow">NĂNG LỰC HẬU CẦN THỰC TẾ</span>
                     <h2>Cận Cảnh Tổng Kho &amp; Dây Chuyền Xuất Hàng</h2>
                     <div className="factory-box">
-                        <img src="/src/assets/images/factory.png" alt="Dây chuyền kiểm định và sản xuất" />
+                        <img src={factory} alt="Dây chuyền kiểm định và sản xuất" />
                     </div>
                 </div>
             </section>
