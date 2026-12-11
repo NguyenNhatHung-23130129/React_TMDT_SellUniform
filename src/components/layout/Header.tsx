@@ -5,11 +5,10 @@ import type { RootState } from '../../store/store';
 import { API_URL } from '../../config/api';
 import { SearchAutocomplete } from '../../utils/SearchAutocomplete';
 import './Header.scss';
+import imgFavorite from '../../assets/icons/favorite-icon.svg';
+import imgCart from '../../assets/icons/cart-icon.svg'
 
-type HeaderProps = {
-    isOrderHistory?: boolean;
-    onOrdersClick?: () => void;
-};
+
 
 type SessionUser = {
     id: string;
@@ -40,7 +39,7 @@ function loadSessionUser(): SessionUser | null {
     }
 }
 
-export default function Header({ isOrderHistory = false }: HeaderProps) {
+export default function Header() {
     const navigate = useNavigate();
     const location = useLocation();
     const favorites = useSelector((state: RootState) => state.data.favorites);
@@ -130,19 +129,18 @@ export default function Header({ isOrderHistory = false }: HeaderProps) {
                 <SearchAutocomplete />
             </div>
             <nav className="nav">
-                <Link to="/about" className={location.pathname === '/shop' ? 'active' : undefined}>Cửa hàng</Link>
+                <Link to="/about" className={location.pathname === '/shop' ? 'active' : undefined}>Giới thiệu</Link>
                 <Link to="/search" className={location.pathname === '/search' ? 'active' : undefined}>Sản phẩm</Link>
-                <Link to="/orders" className={isOrderHistory ? 'active' : undefined}>Đơn hàng</Link>
-                <Link to="/checkout" className={location.pathname === '/checkout' ? 'active' : undefined}>Thanh toán</Link>
+                <Link to="/custom-order" className={location.pathname === '/custom-order' ? 'active' : undefined}>Đặt may</Link>
             </nav>
 
             <div className="actions">
                 <button aria-label="Yêu thích" onClick={() => navigate('/favorites')}>
-                    <img src="/src/assets/icons/favorite-icon.svg" alt="Yêu thích" />
+                    <img src={imgFavorite} alt="Yêu thích" />
                     <span className="badge">{favorites.length}</span>
                 </button>
                 <button aria-label="Giỏ hàng" onClick={() => navigate('/cart')}>
-                    <img src="/src/assets/icons/cart-icon.svg" alt="Giỏ hàng" />
+                    <img src={imgCart} alt="Giỏ hàng" />
                     <span className="badge">{cartCount}</span>
                 </button>
                 {user ? (

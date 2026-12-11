@@ -10,6 +10,7 @@ import Checkout from '../pages/checkout/Checkout';
 import OrderSuccess from '../pages/checkout/OrderSuccess';
 import OrderHistory from '../pages/orders/OrderHistory';
 import OrderDetail from '../pages/orders/OrderDetail';
+import CustomOrder from '../pages/custom-order/CustomOrder';
 import Auth from '../pages/auth/Auth';
 import Profile from '../pages/profile/Profile';
 import About from '../pages/about/About';
@@ -31,7 +32,7 @@ export function Layout() {
     }, [location.pathname, location.search]);
     return (
         <>
-            <Header isOrderHistory={location.pathname.startsWith('/orders')} />
+            <Header />
             <Outlet />
             <Footer />
         </>
@@ -275,6 +276,7 @@ export const router = createBrowserRouter([
             { path: 'product/:id', element: <ProductDetails /> },
             { path: 'favorites', element: <FavoriteProducts /> },
             { path: 'cart', element: <Cart /> },
+            { path: 'custom-order', element: <CustomOrder /> },
             { path: 'checkout', element: <CheckoutPage /> },
             { path: 'order-success', element: <OrderSuccessPage /> },
             { path: 'orders', element: <OrderHistoryPage /> },
