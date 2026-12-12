@@ -82,24 +82,6 @@ export default function ProductDetails() {
     }, [showToast]);
 
     useEffect(() => {
-        const fetchReviews = async () => {
-            if (productId === undefined) {
-                setReviews([]);
-                return;
-            }
-            try {
-                const res = await fetch(`${API_URL}/reviews?productId=${encodeURIComponent(String(productId))}`);
-                const data = await res.json();
-                setReviews(Array.isArray(data) ? [...data].reverse() : []);
-            } catch {
-                setReviews([]);
-            }
-        };
-
-        fetchReviews();
-    }, [productId]);
-
-    useEffect(() => {
         const checkPurchasedProduct = async () => {
             const savedUser = localStorage.getItem('user');
             const user = savedUser ? JSON.parse(savedUser) : null;
@@ -151,6 +133,33 @@ export default function ProductDetails() {
         fetchReviews();
     }, [productId]);
 
+    const [relatedProducts, setRelatedProducts] = useState<ProductDetailItem[]>([]);
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            const currentId = String(product?.id ?? '');
+            const sameCategory = products.filter(
+                (item) =>
+                    String(item.id) !== currentId &&
+                    item.categoryId !== undefined &&
+                    String(item.categoryId) === String(product?.categoryId)
+            );
+            const pool = sameCategory.length > 0
+                ? sameCategory
+                : products.filter((item) => String(item.id) !== currentId);
+
+            const shuffled = [...pool];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            setRelatedProducts(shuffled.slice(0, 3));
+        }, 0);
+
+        return () => clearTimeout(timer);
+    }, [products, product?.id, product?.categoryId]);
+
+
     if (loading && products.length === 0) {
         return <main className="home"><p style={{ textAlign: 'center', padding: '40px' }}>Đang tải dữ liệu...</p></main>;
     }
@@ -172,8 +181,6 @@ export default function ProductDetails() {
     const handleQuantityChange = (delta: number) => {
         setQuantity((prev) => Math.max(1, Math.min(stockCount, prev + delta)));
     };
-
-    const relatedProducts = products.filter((item) => String(item.id) !== String(product?.id)).slice(0, 3);
 
     const filteredReviews = reviewFilter === 0
         ? reviews
@@ -805,7 +812,12 @@ export default function ProductDetails() {
                             <span className="sub-title">SẢN PHẨM TƯƠNG TỰ</span>
                             <h2>Sản Phẩm Có Sẵn Cùng Loại</h2>
                         </div>
-                        <Link to="/search" className="view-all-link">Xem toàn bộ sản phẩm có sẵn →</Link>
+                        <Link
+                            to={product?.categoryId ? `/search?cat=${product.categoryId}` : '/search'}
+                            className="view-all-link"
+                        >
+                            Xem toàn bộ sản phẩm có sẵn →
+                        </Link>
                     </div>
                     <div className="cross-sell-grid">
                         {relatedProducts.map((item) => (
