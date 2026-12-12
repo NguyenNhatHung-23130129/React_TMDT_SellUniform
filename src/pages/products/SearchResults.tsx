@@ -48,6 +48,12 @@ export const SearchResults = () => {
     const totalPages = Math.ceil(list.length / LIMIT);
     const paginatedList = list.slice((page - 1) * LIMIT, page * LIMIT);
 
+    const getPages = (p: number, t: number) => {
+        if (t <= 5) return Array.from({ length: t }, (_, i) => i + 1);
+        const nums = [p - 1, p, p + 1].filter(n => n > 1 && n < t);
+        const sorted = [1, ...nums, t].sort((a, b) => a - b);
+        return sorted.flatMap((n, i) => i && n - sorted[i - 1] > 1 ? [<i className="fa-solid fa-ellipsis"></i>, n] : [n]);};
+    const pageNumbers = getPages(page, totalPages);
     const handleReset = () => {
         setCat(0);
         setTab(0);
@@ -99,12 +105,14 @@ export const SearchResults = () => {
 
                         {totalPages > 1 && (
                             <div className="pagination">
-                                <div className="pages">
-                                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(num => (
-                                        <button key={num} className={page === num ? 'active' : ''}
-                                            onClick={() => setPage(num)}>{num}</button>
-                                    ))}
-                                </div>
+                                <button disabled={page === 1} onClick={() => setPage(page - 1)}><i
+                                    className="fa-solid fa-chevron-left"></i></button>
+                                {pageNumbers.map(n => typeof n === 'number'
+                                    ? <button key={n} className={page === n ? 'active' : ''} onClick={() => setPage(n)}>{n}</button>
+                                    : <span key="e" className="ellipsis"><i className="fa-solid fa-ellipsis"></i></span>
+                                )}
+                                <button disabled={page === totalPages} onClick={() => setPage(page + 1)}><i
+                                    className="fa-solid fa-chevron-right"></i></button>
                             </div>
                         )}
                     </div>

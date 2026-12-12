@@ -166,6 +166,11 @@ export default function CustomOrder() {
                             ))}
                         </div>
                         <p className="hint">Tổng các size phải bằng số lượng đặt trên.</p>
+                        {sizeTotal > 0 && sizeTotal !== form.quantity && (
+                            <span className="qty-error">
+                                Vui lòng chọn đủ {form.quantity} cái (hiện có {sizeTotal} cái).
+                            </span>
+                        )}
                     </div>
 
                     <div className="custom-image">

@@ -65,4 +65,35 @@
     cursor: pointer;
     font-weight: 600;
   }
+  .pagination {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    justify-content: center;
+
+    button, span {
+      height: 32px;
+      border: 1px solid #d1d5db;
+      background: #fff;
+      color: #333;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      padding: 0 8px;
+    }
+
+    button.active {
+      background: #0066ff;
+      color: #fff;
+      border-color: #0066ff; }
+    button:disabled {
+      cursor: not-allowed; }
+    .ellipsis {
+      display: flex;
+      align-items: flex-end;
+      border: none;
+      cursor: default;
+      padding: 0 6px; }
+  }
 }
