@@ -1142,3 +1142,42 @@
     cursor: pointer;
     white-space: nowrap;
 }
+
+.review-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.review-popup-box {
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    padding: 20px 24px;
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.review-popup-message {
+    font-size: 14px;
+    color: #111827;
+    line-height: 1.5;
+    margin: 0 0 16px 0;
+}
+
+.review-popup-btn {
+    background-color: #0088FF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
