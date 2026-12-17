@@ -67,6 +67,7 @@ export default function ProductDetails() {
     const [newRating, setNewRating] = useState<number>(5);
     const [newComment, setNewComment] = useState<string>('');
     const [canReview, setCanReview] = useState<boolean>(false);
+    const [popupMessage, setPopupMessage] = useState('');
 
     const activeSize = sizes.includes(selectedSize) ? selectedSize : sizes[0];
     const activeColor = colors.includes(selectedColor) ? selectedColor : colors[0];
@@ -197,16 +198,15 @@ export default function ProductDetails() {
         const savedUser = localStorage.getItem('user');
         const user = savedUser ? JSON.parse(savedUser) : null;
         if (!user?.id) {
-            alert('Vui lòng đăng nhập để gửi đánh giá sản phẩm!');
-            navigate('/auth/login');
+            setPopupMessage('Vui lòng đăng nhập để gửi đánh giá sản phẩm!');
             return;
         }
         if (!canReview) {
-            alert('Bạn cần mua và thanh toán sản phẩm này để được đánh giá!');
+            setPopupMessage('Bạn cần mua và thanh toán sản phẩm này để được đánh giá!');
             return;
         }
         if (!newComment.trim()) {
-            alert('Vui lòng nhập nội dung đánh giá!');
+            setPopupMessage('Vui lòng nhập nội dung đánh giá!');
             return;
         }
 
@@ -236,7 +236,7 @@ export default function ProductDetails() {
             setNewRating(5);
         } catch (error) {
             console.error(error);
-            alert('Không thể lưu đánh giá lúc này, vui lòng thử lại!');
+            setPopupMessage('Không thể lưu đánh giá lúc này, vui lòng thử lại!');
         }
     };
 
@@ -244,8 +244,7 @@ export default function ProductDetails() {
         const savedUser = localStorage.getItem('user');
         const user = savedUser ? JSON.parse(savedUser) : null;
         if (!user?.id) {
-            alert('Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng!');
-            navigate('/auth/login');
+            setPopupMessage('Vui lòng đăng nhập để thêm sản phẩm vào giỏ hàng!');
             return false;
         }
 
@@ -333,6 +332,20 @@ export default function ProductDetails() {
                 <div className="cart-toast-popup">
                     <span className="toast-check-icon">✓</span>
                     <span>Đã thêm vào giỏ hàng!</span>
+                </div>
+            )}
+
+            {popupMessage && (
+                <div className="review-popup-overlay">
+                    <div className="review-popup-box">
+                        <p className="review-popup-message">{popupMessage}</p>
+                        <button
+                            type="button"
+                            className="review-popup-btn"
+                            onClick={() => setPopupMessage('')}>
+                            OK
+                        </button>
+                    </div>
                 </div>
             )}
 
