@@ -562,6 +562,24 @@
   font-size: var(--order-flow-text-size);
 }
 
+.history-empty-state button {
+  margin-top: 6px;
+  padding: 8px 14px;
+  border: 1px solid #cbdcf2;
+  border-radius: 8px;
+  background: #fff;
+  color: #075bc2;
+  font: inherit;
+  font-size: var(--order-flow-text-size);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.history-empty-state button:hover {
+  border-color: #075bc2;
+  background: #eff6ff;
+}
+
 .history-pagination {
   display: flex;
   justify-content: center;
