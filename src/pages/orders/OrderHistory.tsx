@@ -128,6 +128,14 @@ function OrderHistory({ orders, onContinueShopping, onSelectOrder }: OrderHistor
     setCurrentPage(1);
   };
 
+  const clearFilters = () => {
+    setSearchInput('');
+    setSubmittedSearch('');
+    setStatusFilter('all');
+    setTimeFilter('all');
+    setCurrentPage(1);
+  };
+
   return (
     <div className="order-history-page">
       <nav className="order-history-breadcrumb" aria-label="Điều hướng">
@@ -356,8 +364,15 @@ function OrderHistory({ orders, onContinueShopping, onSelectOrder }: OrderHistor
         {pageOrders.length === 0 && (
           <div className="history-empty-state">
             <span aria-hidden="true">⌕</span>
-            <strong>Không tìm thấy đơn hàng</strong>
-            <p>Thử đổi từ khóa hoặc bộ lọc để xem các đơn hàng khác.</p>
+            {orders.length === 0 ? (
+              <strong>Bạn chưa có đơn hàng nào</strong>
+            ) : (
+              <>
+                <strong>Không tìm thấy đơn hàng</strong>
+                <p>Thử đổi từ khóa hoặc bộ lọc để xem các đơn hàng khác.</p>
+                <button type="button" onClick={clearFilters}>Xóa bộ lọc</button>
+              </>
+            )}
           </div>
         )}
       </div>
