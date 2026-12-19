@@ -2621,6 +2621,20 @@
       "email": "23130042@st.hcmuaf.edu.vn",
       "phone": "0937112206",
       "password": "11111111"
+    },
+    {
+      "id": "Xkya7-rE7eQ",
+      "fullName": "Tân Võ Nhật",
+      "email": "23130293@st.hcmuaf.edu.vn",
+      "phone": "+84828762663",
+      "password": "vnt06122005"
+    },
+    {
+      "id": "UxoZ6i8_5Qs",
+      "fullName": "nhattan",
+      "email": "nhattan06122000@gmail.com",
+      "phone": "0828762663",
+      "password": "vnt06122005"
     }
   ],
   "cart": [
@@ -2643,6 +2657,469 @@
       "id": "ZmPcre8Y__g"
     }
   ],
-  "orders": [],
+  "orders": [
+    {
+      "orderNumber": "SU1795868950245",
+      "orderedAt": "19:29 28/11/26",
+      "customerName": "Nguyễn Văn Hoàng",
+      "customerPhone": "0988 234 567",
+      "customerEmail": "hoang.nguyen@vinacorp.vn",
+      "address": "Tầng 12, Tòa nhà Bitexco Financial, số 2 Hải Triều, Phường Thủ Dầu Một, Thành phố Hồ Chí Minh",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "6",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/13/66/ed/82ee879b34d92860c5546352f3ef00ef.png",
+          "name": "Áo Sơ Mi Trắng Form Rộng Unisex Nam Nữ Tay Dài Cổ Bẻ Vải Lụa SMD01",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 110000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 140000,
+      "customerType": "personal",
+      "deliveryNote": "Giao giờ hành chính, gọi trước khi giao, đồng phục kiểm tra mã size kỹ",
+      "subtotal": 110000,
+      "productDiscount": 0,
+      "couponDiscount": 0,
+      "shippingCost": 30000,
+      "vat": 0,
+      "createdAt": 1795868950251,
+      "status": "waiting",
+      "id": "RUmRrFwA18I"
+    },
+    {
+      "orderNumber": "SU1795869608029",
+      "orderedAt": "19:40 28/11/26",
+      "customerName": "Nguyễn Văn Hoàng",
+      "customerPhone": "0988 234 567",
+      "customerEmail": "hoang.nguyen@vinacorp.vn",
+      "address": "Tầng 12, Tòa nhà Bitexco Financial, số 2 Hải Triều, Phường Tây Nam, Thành phố Hồ Chí Minh",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "6",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/13/66/ed/82ee879b34d92860c5546352f3ef00ef.png",
+          "name": "Áo Sơ Mi Trắng Form Rộng Unisex Nam Nữ Tay Dài Cổ Bẻ Vải Lụa SMD01",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 110000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 140000,
+      "customerType": "personal",
+      "deliveryNote": "Giao giờ hành chính, gọi trước khi giao, đồng phục kiểm tra mã size kỹ",
+      "subtotal": 110000,
+      "productDiscount": 0,
+      "couponDiscount": 0,
+      "shippingCost": 30000,
+      "vat": 0,
+      "createdAt": 1795869608029,
+      "status": "waiting",
+      "userId": "Xkya7-rE7eQ",
+      "id": "0iWMaIh1rsE"
+    },
+    {
+      "orderNumber": "SU1796137039447",
+      "orderedAt": "21:57 1/12/26",
+      "customerName": "Nguyễn Văn Hoàng",
+      "customerPhone": "0988 234 567",
+      "customerEmail": "hoang.nguyen@vinacorp.vn",
+      "address": "Tầng 12, Tòa nhà Bitexco Financial, số 2 Hải Triều, Phường Long Nguyên, Thành phố Hồ Chí Minh",
+      "paymentLabel": "Thanh toán khi nhận hàng (COD)",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "6",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/13/66/ed/82ee879b34d92860c5546352f3ef00ef.png",
+          "name": "Áo Sơ Mi Trắng Form Rộng Unisex Nam Nữ Tay Dài Cổ Bẻ Vải Lụa SMD01",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "3 cái",
+          "price": 330000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "7",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/44/f2/1e/91f5482ff536527c4d0683b84fef4812.jpg",
+          "name": "Áo Sơ Mi Nam Trơn Công Sở Cao Cấp Mềm Mịn Thoáng Khí MS03",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 350000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "3",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/59/2a/f0/49f561e1e34ca556c089c0f8ada74c46.png",
+          "name": "Áo Sơ Mi Form Rộng Giấu Nút Tay Dài Unisex Vải Lụa Thoáng Mát SMD02",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 110000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 750500,
+      "customerType": "personal",
+      "deliveryNote": "Giao giờ hành chính, gọi trước khi giao, đồng phục kiểm tra mã size kỹ",
+      "subtotal": 790000,
+      "productDiscount": 39500,
+      "couponDiscount": 0,
+      "shippingCost": 0,
+      "vat": 0,
+      "createdAt": 1796137039453,
+      "status": "cancelled",
+      "userId": "Xkya7-rE7eQ",
+      "id": "woIl_BP3-MA",
+      "cancellationReason": "Thời gian giao hàng dự kiến quá lâu"
+    },
+    {
+      "orderNumber": "SU1796137187414",
+      "orderedAt": "21:59 1/12/26",
+      "customerName": "Nguyễn Văn Hoàng",
+      "customerPhone": "0988 234 567",
+      "customerEmail": "hoang.nguyen@vinacorp.vn",
+      "address": "Tầng 12, Tòa nhà Bitexco Financial, số 2 Hải Triều, Phường Hòa Lợi, Thành phố Hồ Chí Minh",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "6",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/13/66/ed/82ee879b34d92860c5546352f3ef00ef.png",
+          "name": "Áo Sơ Mi Trắng Form Rộng Unisex Nam Nữ Tay Dài Cổ Bẻ Vải Lụa SMD01",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 110000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "10",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/60/49/8c/3faf4d97f22b6245516c302562ac8cae.jpg",
+          "name": "Áo Sơ Mi Nam Cổ Trụ Tay Dài 2 Túi Lịch Lãm Americus Gosani",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 499000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "11",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/3b/cf/d5/b5a1dd75a520a6154e9cb60d06aed275.jpg",
+          "name": "Áo Sơ Mi Cổ Tàu Công Sở Thanh Lịch Haint Boutique",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "2 cái",
+          "price": 700000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "19",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/48/fd/ec/191d64ba60f399be427491306d96cce3.jpg",
+          "name": "Áo Sơ Mi Trắng Nam Tay Dài Công Sở Thanh Lịch Ninomaxx 2406003",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 699000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 1907600,
+      "customerType": "personal",
+      "deliveryNote": "Giao giờ hành chính, gọi trước khi giao, đồng phục kiểm tra mã size kỹ",
+      "subtotal": 2008000,
+      "productDiscount": 100400,
+      "couponDiscount": 0,
+      "shippingCost": 0,
+      "vat": 0,
+      "createdAt": 1796137187415,
+      "status": "waiting",
+      "userId": "Xkya7-rE7eQ",
+      "id": "XKjfBUEHCds"
+    },
+    {
+      "orderNumber": "SU1796137406911",
+      "orderedAt": "22:03 1/12/26",
+      "customerName": "Nguyễn Văn Hoàng",
+      "customerPhone": "0988 234 567",
+      "customerEmail": "hoang.nguyen@vinacorp.vn",
+      "address": "Tầng 12, Tòa nhà Bitexco Financial, số 2 Hải Triều, Phường Hòa Lợi, Thành phố Hồ Chí Minh",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "6",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/13/66/ed/82ee879b34d92860c5546352f3ef00ef.png",
+          "name": "Áo Sơ Mi Trắng Form Rộng Unisex Nam Nữ Tay Dài Cổ Bẻ Vải Lụa SMD01",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 110000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "10",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/60/49/8c/3faf4d97f22b6245516c302562ac8cae.jpg",
+          "name": "Áo Sơ Mi Nam Cổ Trụ Tay Dài 2 Túi Lịch Lãm Americus Gosani",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 499000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "11",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/3b/cf/d5/b5a1dd75a520a6154e9cb60d06aed275.jpg",
+          "name": "Áo Sơ Mi Cổ Tàu Công Sở Thanh Lịch Haint Boutique",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "2 cái",
+          "price": 700000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "19",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/48/fd/ec/191d64ba60f399be427491306d96cce3.jpg",
+          "name": "Áo Sơ Mi Trắng Nam Tay Dài Công Sở Thanh Lịch Ninomaxx 2406003",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 699000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 1907600,
+      "customerType": "personal",
+      "deliveryNote": "Giao giờ hành chính, gọi trước khi giao, đồng phục kiểm tra mã size kỹ",
+      "subtotal": 2008000,
+      "productDiscount": 100400,
+      "couponDiscount": 0,
+      "shippingCost": 0,
+      "vat": 0,
+      "createdAt": 1796137406911,
+      "status": "waiting",
+      "userId": "Xkya7-rE7eQ",
+      "id": "BdntOqU5edA"
+    },
+    {
+      "orderNumber": "SU1796477992754",
+      "orderedAt": "20:39 5/12/26",
+      "customerName": "Nguyễn Văn Hoàng",
+      "customerPhone": "0988 234 567",
+      "customerEmail": "hoang.nguyen@vinacorp.vn",
+      "address": "Tầng 12, Tòa nhà Bitexco Financial, số 2 Hải Triều, Xã Phú Giáo, Thành phố Hồ Chí Minh",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "6",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/13/66/ed/82ee879b34d92860c5546352f3ef00ef.png",
+          "name": "Áo Sơ Mi Trắng Form Rộng Unisex Nam Nữ Tay Dài Cổ Bẻ Vải Lụa SMD01",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 110000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "10",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/60/49/8c/3faf4d97f22b6245516c302562ac8cae.jpg",
+          "name": "Áo Sơ Mi Nam Cổ Trụ Tay Dài 2 Túi Lịch Lãm Americus Gosani",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 499000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "11",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/3b/cf/d5/b5a1dd75a520a6154e9cb60d06aed275.jpg",
+          "name": "Áo Sơ Mi Cổ Tàu Công Sở Thanh Lịch Haint Boutique",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "2 cái",
+          "price": 700000,
+          "tone": "thumbnail-navy"
+        },
+        {
+          "id": "19",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/48/fd/ec/191d64ba60f399be427491306d96cce3.jpg",
+          "name": "Áo Sơ Mi Trắng Nam Tay Dài Công Sở Thanh Lịch Ninomaxx 2406003",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 699000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 1907600,
+      "customerType": "personal",
+      "deliveryNote": "Giao giờ hành chính, gọi trước khi giao, đồng phục kiểm tra mã size kỹ",
+      "subtotal": 2008000,
+      "productDiscount": 100400,
+      "couponDiscount": 0,
+      "shippingCost": 0,
+      "vat": 0,
+      "createdAt": 1796477992757,
+      "status": "waiting",
+      "userId": "Xkya7-rE7eQ",
+      "id": "IQBt7QKD8xU"
+    },
+    {
+      "orderNumber": "SU1796651487668",
+      "orderedAt": "20:51 7/12/26",
+      "customerName": "Nguyễn Văn Hoàng",
+      "customerPhone": "0988 234 567",
+      "customerEmail": "hoang.nguyen@vinacorp.vn",
+      "address": "Tầng 12, Tòa nhà Bitexco Financial, số 2 Hải Triều, Phường Hòa Lợi, Thành phố Hồ Chí Minh",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "3",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/59/2a/f0/49f561e1e34ca556c089c0f8ada74c46.png",
+          "name": "Áo Sơ Mi Form Rộng Giấu Nút Tay Dài Unisex Vải Lụa Thoáng Mát SMD02",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 110000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 140000,
+      "customerType": "personal",
+      "deliveryNote": "Giao giờ hành chính, gọi trước khi giao, đồng phục kiểm tra mã size kỹ",
+      "subtotal": 110000,
+      "productDiscount": 0,
+      "couponDiscount": 0,
+      "shippingCost": 30000,
+      "vat": 0,
+      "createdAt": 1796651487672,
+      "status": "waiting",
+      "userId": "UxoZ6i8_5Qs",
+      "id": "uLUuJvIPBFU"
+    },
+    {
+      "orderNumber": "SU1796801429159",
+      "orderedAt": "14:30 9/12/26",
+      "customerName": "nhattan",
+      "customerPhone": "0828762663",
+      "customerEmail": "nhattan06122000@gmail.com",
+      "address": "dgasfdsfa, Xã Vũ Quang, Tỉnh Hà Tĩnh",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "2",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/47/32/fe/9ed0bf70f5b7196636e88e6aa72ad525.png",
+          "name": "Áo Sơ Mi Nam Form Rộng Tay Dài Chất Lụa Mềm Mịn Ít Nhăn MRD04",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 110000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 140000,
+      "customerType": "personal",
+      "deliveryNote": "",
+      "subtotal": 110000,
+      "productDiscount": 0,
+      "couponDiscount": 0,
+      "shippingCost": 30000,
+      "vat": 0,
+      "createdAt": 1796801429163,
+      "status": "waiting",
+      "userId": "UxoZ6i8_5Qs",
+      "id": "UxDBFNuP8co"
+    },
+    {
+      "orderNumber": "SU1796820572263",
+      "orderedAt": "19:49 9/12/26",
+      "customerName": "nhattan",
+      "customerPhone": "0828762663",
+      "customerEmail": "nhattan06122000@gmail.com",
+      "address": "krgjojiljgap;, Xã Phú Lệ, Tỉnh Thanh Hóa",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "3",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/59/2a/f0/49f561e1e34ca556c089c0f8ada74c46.png",
+          "name": "Áo Sơ Mi Form Rộng Giấu Nút Tay Dài Unisex Vải Lụa Thoáng Mát SMD02",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 110000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 140000,
+      "customerType": "personal",
+      "deliveryNote": "",
+      "subtotal": 110000,
+      "productDiscount": 0,
+      "couponDiscount": 0,
+      "shippingCost": 30000,
+      "vat": 0,
+      "createdAt": 1796820572264,
+      "status": "waiting",
+      "userId": "UxoZ6i8_5Qs",
+      "id": "31HaNH-12yg"
+    },
+    {
+      "orderNumber": "SU1796916016170",
+      "orderedAt": "22:20 10/12/26",
+      "customerName": "nhattan",
+      "customerPhone": "0828762663",
+      "customerEmail": "nhattan06122000@gmail.com",
+      "address": "jdhglafad, Xã Mỹ Lý, Tỉnh Nghệ An",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "19",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/48/fd/ec/191d64ba60f399be427491306d96cce3.jpg",
+          "name": "Áo Sơ Mi Trắng Nam Tay Dài Công Sở Thanh Lịch Ninomaxx 2406003",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "1 cái",
+          "price": 699000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 699000,
+      "customerType": "personal",
+      "deliveryNote": "",
+      "subtotal": 699000,
+      "productDiscount": 0,
+      "couponDiscount": 0,
+      "shippingCost": 0,
+      "vat": 0,
+      "createdAt": 1796916016172,
+      "status": "waiting",
+      "userId": "UxoZ6i8_5Qs",
+      "id": "EIJ2WkUyYjY"
+    },
+    {
+      "orderNumber": "SU1797662388618",
+      "orderedAt": "13:39 19/12/26",
+      "customerName": "Tân Võ Nhật",
+      "customerPhone": "+84828762663",
+      "customerEmail": "23130293@st.hcmuaf.edu.vn",
+      "address": "ihalkfsfa, Phường Mông Dương, Thành phố Quảng Ninh",
+      "paymentLabel": "VietQR chuyển khoản ngân hàng",
+      "shippingLabel": "Giao hàng tiêu chuẩn toàn quốc",
+      "items": [
+        {
+          "id": "3",
+          "image": "https://salt.tikicdn.com/cache/280x280/ts/product/59/2a/f0/49f561e1e34ca556c089c0f8ada74c46.png",
+          "name": "Áo Sơ Mi Form Rộng Giấu Nút Tay Dài Unisex Vải Lụa Thoáng Mát SMD02",
+          "options": "Màu: #ffffff • Size: M",
+          "quantity": "3 cái",
+          "price": 330000,
+          "tone": "thumbnail-navy"
+        }
+      ],
+      "total": 330000,
+      "customerType": "personal",
+      "deliveryNote": "",
+      "subtotal": 330000,
+      "productDiscount": 0,
+      "couponDiscount": 0,
+      "shippingCost": 0,
+      "vat": 0,
+      "createdAt": 1797662388621,
+      "status": "waiting",
+      "userId": "Xkya7-rE7eQ",
+      "id": "y9GR165-jjo"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

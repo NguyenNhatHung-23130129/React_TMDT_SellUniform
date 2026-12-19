@@ -1,38 +1,29 @@
 import { useState, useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useNavigate } from 'react-router';
+import MiniSearch from 'minisearch';
 import type { RootState } from '../store/store';
 import './SearchAutocomplete.scss';
-
-const normalizeSearchText = (value: string) =>
-  value
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[đĐ]/g, 'd')
-    .toLowerCase();
 
 export const SearchAutocomplete = () => {
   const products = useSelector((state: RootState) => state.data.products);
   const navigate = useNavigate();
   const [inputValue, setInputValue] = useState('');
 
-  const results = useMemo(() => {
-    const query = normalizeSearchText(inputValue.trim());
-    if (!query) return [];
+  const searchIndex = useMemo(() => {
+    const index = new MiniSearch({
+      fields: ['name'],
+      storeFields: ['id', 'name'],
+      searchOptions: {
+        prefix: true,
+        fuzzy: 0.25,
+      },
+    });
+    index.addAll(products);
+    return index;
+  }, [products]);
 
-    const queryWords = query.split(/\s+/);
-    return products
-      .filter((product) => {
-        const normalizedName = normalizeSearchText(product.name);
-        return queryWords.every((word) => normalizedName.includes(word));
-      })
-      .sort((left, right) => {
-        const leftName = normalizeSearchText(left.name);
-        const rightName = normalizeSearchText(right.name);
-        return Number(!leftName.startsWith(query)) - Number(!rightName.startsWith(query));
-      })
-      .slice(0, 5);
-  }, [inputValue, products]);
+  const results = inputValue.trim() ? searchIndex.search(inputValue).slice(0, 5) : [];
 
   return (
     <div className="search-autocomplete-wrapper">
@@ -50,15 +41,22 @@ export const SearchAutocomplete = () => {
         className="search-input"
       />
 
-            {results.length > 0 && (
-                <ul className="search-popup">
-                    {results.map((item: any) => (
-                        <li key={item.id} className="search-item"
-                            onMouseDown={() => {navigate(`/product/${item.id}`);setInputValue('');
-                            }}>{item.name}</li>
-                    ))}
-                </ul>
-            )}
-        </div>
-    );
+      {results.length > 0 && (
+        <ul className="search-popup">
+          {results.map((item) => (
+            <li
+              key={item.id}
+              className="search-item"
+              onMouseDown={() => {
+                navigate(`/product/${item.id}`);
+                setInputValue('');
+              }}
+            >
+              {item.name}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 };
