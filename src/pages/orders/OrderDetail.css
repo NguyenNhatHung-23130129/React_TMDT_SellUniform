@@ -723,18 +723,6 @@
   white-space: nowrap;
 }
 
-.order-detail-call-button {
-  min-height: 38px;
-  flex: 0 0 auto;
-  padding: 8px 14px;
-  border: 1px solid #d9e2ec;
-  border-radius: var(--order-flow-radius-control);
-  color: #344658;
-  font-size: var(--order-flow-text-size);
-  font-weight: 700;
-  text-decoration: none;
-}
-
 .order-detail-products {
   padding: 19px 22px 22px;
 }
@@ -1506,10 +1494,6 @@
   .order-detail-recipient {
     flex-wrap: wrap;
     padding: 14px;
-  }
-
-  .order-detail-call-button {
-    margin-left: 50px;
   }
 
   .order-detail-products {

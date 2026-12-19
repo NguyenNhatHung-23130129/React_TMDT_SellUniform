@@ -578,12 +578,6 @@ function OrderDetail({ order: initialOrder, onBack, onContinueShopping, onCancel
                 <span>{order.customerPhone}</span>
                 {order.customerEmail && <span>{order.customerEmail}</span>}
               </div>
-              <a
-                className="order-detail-call-button"
-                href={`tel:${order.customerPhone.replace(/\s/g, '')}`}
-              >
-                Gọi người nhận
-              </a>
             </section>
 
             <section className="order-detail-products" aria-labelledby="order-products-title">
