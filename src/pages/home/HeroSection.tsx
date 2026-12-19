@@ -1,4 +1,5 @@
 import './HeroSection.scss';
+import banner from '../../assets/images/banner.png';
 
 export default function HeroSection() {
   return (
@@ -12,7 +13,7 @@ export default function HeroSection() {
         <button className="btn-primary">Mua Ngay</button>
       </div>
       <div className="hero-image">
-        <img src="/src/assets/images/banner.png" alt="Đồng phục may sẵn" />
+        <img src={banner} alt="Đồng phục may sẵn" />
       </div>
     </section>
   );
