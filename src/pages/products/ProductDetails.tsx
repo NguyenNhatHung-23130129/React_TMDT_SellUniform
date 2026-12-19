@@ -7,7 +7,6 @@ import { ProductCard } from '../../components/product/ProductCard';
 import { API_URL } from '../../config/api';
 import heroImg from '../../assets/hero.png';
 import shoppingCartIcon from '../../assets/icons/shopping-cart-icon.svg';
-import searchIcon from '../../assets/icons/search-icon.svg';
 import starFillIcon from '../../assets/icons/star-fill-icon.svg';
 import tagIcon from '../../assets/icons/tag-icon.svg';
 import rulerIcon from '../../assets/icons/ruler-icon.svg';
@@ -357,9 +356,6 @@ export default function ProductDetails() {
                             <div className="image-actions">
                                 <button className={`heart-btn ${isLiked ? 'active' : ''}`} onClick={handleToggleFavorite} aria-label={isLiked ? 'Bỏ yêu thích' : 'Yêu thích'}>
                                     <i className={`${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart`}></i>
-                                </button>
-                                <button className="zoom-btn">
-                                    <img src={searchIcon} alt="Zoom" className="zoom-icon" />
                                 </button>
                             </div>
                         </div>
