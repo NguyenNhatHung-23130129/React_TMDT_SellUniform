@@ -102,24 +102,6 @@
     color: #EF4444;
 }
 
-.zoom-btn {
-    background: #FFFFFF;
-    border: 1px solid #D1D5DB;
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-}
-
-.zoom-icon {
-    width: 18px;
-    height: 18px;
-}
-
 .thumbnail-list {
     display: flex;
     gap: 12px;
